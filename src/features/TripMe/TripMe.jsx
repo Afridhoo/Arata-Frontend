@@ -156,11 +156,7 @@ export default function TripMe() {
   const getGuideHandle = formatFinalGuide?.filter((el) => el.isActiveHandle);
 
   function handleShareLink() {
-    const shareUrl =
-      typeof window !== "undefined"
-        ? `${window.location.origin}/tripShared/${inviteCode}`
-        : "";
-
+    const shareUrl = `${window.location.origin}/tripShared/${inviteCode}`;
     navigator.clipboard.writeText(shareUrl);
 
     toast.success("Berhasil Mengcopy URL", {

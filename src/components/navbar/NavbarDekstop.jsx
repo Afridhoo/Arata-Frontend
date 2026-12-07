@@ -3,7 +3,7 @@ import LogoWebsite from "../../assets/LogoWebsite.png";
 import { Button } from "../ui/button";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/utils/AuthContext";
-import { LucideUser2 } from "lucide-react";
+import { LucideMapPinPlus, LucideUser2 } from "lucide-react";
 
 export default function NavbarDekstop({
   checkIsIdPath,
@@ -35,6 +35,12 @@ export default function NavbarDekstop({
       <div className="flex items-center gap-2 md:gap-4">
         {User && (
           <div className="hidden md:flex items-center gap-1">
+            <Link
+              to="/sharedTrip"
+              className="text-slate-600 hover:text-teal-600 p-2 rounded-full hover:bg-teal-50 transition-colors duration-300"
+            >
+              <LucideMapPinPlus size={20} />
+            </Link>
             <Link
               to="/notification"
               className="text-slate-600 hover:text-teal-600 p-2 rounded-full hover:bg-teal-50 transition-colors duration-300"

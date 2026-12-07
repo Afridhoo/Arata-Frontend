@@ -3,6 +3,7 @@ import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 
 export default function RangeTime({ schedule, _id, setTime, time, text }) {
+
   function handlePlusTime(value) {
     const { _id, value: number } = value;
     const { index } = number;
@@ -84,9 +85,12 @@ export default function RangeTime({ schedule, _id, setTime, time, text }) {
     }
   }
 
+ 
+
   return (
     <div>
       {schedule?.map((e, i) => {
+      
         return (
           <Field key={i}>
             <div className="p-4 pl-0 flex items-center gap-4 ">
@@ -150,8 +154,9 @@ export default function RangeTime({ schedule, _id, setTime, time, text }) {
                       <Input
                         type={"text"}
                         defaultValue={
-                          text?.find((s) => s.index === i && s?.idxTime === index)
-                            ?.value
+                          text?.find(
+                            (s) => s.index === i && s?.idxTime === index,
+                          )?.value
                         }
                         onChange={(text) =>
                           handleText({

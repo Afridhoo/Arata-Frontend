@@ -1,6 +1,6 @@
 import { formatDateId } from "../../../utils/convertDate";
 import InfoGuide from "./InfoGuide";
-import { FiCalendar } from "react-icons/fi";
+
 import { BadgeSimpleUse } from "@/components/BadgeSimpleUse";
 import {
   LucideMapPin,
@@ -37,6 +37,7 @@ export default function ListLocations({
     address,
     typeLocation,
     categories,
+    // For Start Location
     time: oldTime = [],
   } = el;
 

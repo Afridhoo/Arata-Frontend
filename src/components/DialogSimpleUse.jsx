@@ -22,6 +22,7 @@ export function DialogSimpleUse({
   textSubmit,
   style,
   variant,
+  icon,
 }) {
   function handleSucsess() {
     if (checkValIsFalse) {
@@ -41,6 +42,7 @@ export function DialogSimpleUse({
             className={`${style} cursor-pointer`}
           >
             {btnText}
+            {icon}
           </Button>
         }
       />

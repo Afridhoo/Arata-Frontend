@@ -1,6 +1,6 @@
 import { useState } from "react";
 import {
-  X,
+
   ChevronLeft,
   ChevronRight,
   Camera,
@@ -37,7 +37,6 @@ export default function DetailHistoriesShared() {
   if (!DetailHistories || DetailHistories.length === 0) return null;
 
   const paginationValue = DetailHistories[0] || {};
-
   const { userBooking = {}, trip = [] } = paginationValue;
 
   const handleReduceNum = (val) =>

@@ -20,17 +20,17 @@ import { Link, useParams } from "react-router-dom";
 import LabelHeader from "@/components/LabelHeader";
 import AvatarSimpleUse from "@/components/AvatarSimpleUse";
 import { CarouselPhotoDisplay } from "@/components/CarouselPhotoDisplay";
+import NewLoading from "@/components/loading/NewLoading";
 
 export default function DetailHistories() {
   const { id } = useParams();
-  const { data: DetailHistories } = UseGetHistoriesMeId({ id });
+  const { data: DetailHistories, isPending } = UseGetHistoriesMeId({ id });
 
   const [pagination, setPagination] = useState(0);
-
+  if (isPending) return <NewLoading />;
   if (!DetailHistories || DetailHistories.length === 0) return null;
 
   const paginationValue = DetailHistories[0] || {};
-
   const { userBooking = {}, trip = [] } = paginationValue;
 
   const handleReduceNum = (val) =>

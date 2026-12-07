@@ -1,8 +1,6 @@
 import { useParams } from "react-router-dom";
-import { UseGetTripShared } from "./UseGetTripShared";
-
+import { UseGetTripShared, UseSaveTripShared } from "./UseGetTripShared";
 import {
-  ArrowUpRightSquareIcon,
   LucideBadgeMinus,
   LucideBus,
   LucideCalendar1,
@@ -16,30 +14,28 @@ import {
   LucideUserLock,
 } from "lucide-react";
 import { formatDateId } from "@/utils/convertDate";
-
 import Footer from "@/components/Footer/Footer";
 import MapLocationTour from "@/components/Maps/MapLocationTour";
-import Review from "@/components/Review";
 import NewLoading from "@/components/loading/NewLoading";
-import ReviewGuide from "@/components/ReviewGuide";
 import TourGuides from "@/components/TourGuides";
 import { EmptySimpleUse } from "@/components/EmptySimpleUse";
 import Header from "@/components/Header";
 import TourGuideHandleDistLocation from "@/components/TourGuideHandleDistLocation";
-import { toast } from "sonner";
 import { AccordionListTourLocations } from "@/components/AccordionListTourLocations";
-import { useIsMobile } from "@/hooks/use-mobile";
 import LabelHeader from "@/components/LabelHeader";
-
-import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import RenderListQuickFastInfo from "@/features/TripMe/componentes/RenderListQuickFastInfo";
 import RenderDocumentation from "@/features/TripMe/componentes/RenderDocumentation";
+import UserInvite from "./compontents/UserInvite";
+import { UseGetMe } from "@/features/auth/hooks/useAuth";
 
 export default function TripShared() {
   const { id } = useParams();
+
+  const { data: UserIsExist } = UseGetMe();
   const { data: Trip, isPending } = UseGetTripShared({ id });
-  const checkMobile = useIsMobile();
+  const { mutate: SaveTrip } = UseSaveTripShared();
+
   const [isFullMap, setIsFullMap] = useState(null);
 
   if (isPending) return <NewLoading />;
@@ -48,14 +44,14 @@ export default function TripShared() {
     return (
       <EmptySimpleUse
         title={"Tidak Ada Perjalanan Aktif"}
-        desc={"Kamu Sedang Tidak Ada Perjalanan Tour Aktif , Silahkan Booking"}
+        desc={"Code Yang Kamu Masukan Salah , Silahkan Cek Lagi"}
         link={"/tours"}
         btnText={"Booking Tour"}
         icon={<LucideMapPinOff />}
       />
     );
 
-  const { getTourTrip, getGuideReview, getReview, inviteCode } = Trip || {};
+  const { getTourTrip, inviteCode, userInvite } = Trip || {};
 
   const activeTrip = getTourTrip?.[0] || {};
 
@@ -90,8 +86,6 @@ export default function TripShared() {
     _id: idTour,
   } = activeTrip || {};
 
-  console.log(inviteCode);
-
   const { destination, hotel } = locations || [];
   const { trip } = documentation || {};
   const { date, description: descStart, time = [] } = startLocation || {};
@@ -108,17 +102,6 @@ export default function TripShared() {
     destinationLocation,
     statusHandle,
   } = trip?.[trip?.length - 1] || {};
-
-  function checkTourNotOnGoing() {
-    if (trip?.length === 0) {
-      toast.info("Gagal Memberikan Review", {
-        description: "Pemandu Belum Memulai Perjalanan Tour",
-      });
-      return false;
-    }
-
-    return true;
-  }
 
   const getCoordsBus = [groupLocation || [], destinationLocation || []];
   const checkStatsDoc = statusHandle === "finished";
@@ -150,17 +133,8 @@ export default function TripShared() {
   const formatFinalGuide = formatGuide?.map((el) => el.value);
   const getGuideHandle = formatFinalGuide?.filter((el) => el.isActiveHandle);
 
-  function handleShareLink() {
-    const shareUrl =
-      typeof window !== "undefined"
-        ? `${window.location.origin}/tripShared/${inviteCode}`
-        : "";
-
-    navigator.clipboard.writeText(shareUrl);
-
-    toast.success("Berhasil Mengcopy URL", {
-      description: "Silahkan Berikan URL Ke Rombongan Anda",
-    });
+  function handleSaveTrip() {
+    SaveTrip({ id: inviteCode });
   }
 
   return (
@@ -178,12 +152,6 @@ export default function TripShared() {
         />
 
         <main className="max-w-5xl mx-auto px-6 sm:px-8">
-          <div className="mt-5">
-            <Button onClick={handleShareLink}>
-              Bagikan Link Perjalanan <ArrowUpRightSquareIcon />
-            </Button>
-          </div>
-
           <div className="grid gap-5 border-b pb-10 mt-20">
             <LabelHeader title={"Tour Aktif"} desc={"Perjalanan Anda"} />
 
@@ -272,6 +240,14 @@ export default function TripShared() {
             )}
           </div>
 
+          <div>
+            <UserInvite
+              user={userInvite}
+              userIsExist={!!UserIsExist}
+              handleSaveTrip={handleSaveTrip}
+            />
+          </div>
+
           <div className="mt-18">
             <TourGuides guide={formatFinalGuide} privat={true} />
           </div>
@@ -302,24 +278,6 @@ export default function TripShared() {
               />
             </div>
           )}
-
-          <div className=" mt-15">
-            <ReviewGuide
-              guide={formatFinalGuide}
-              dataGuideIsReview={getGuideReview}
-              idBooking={idBooking}
-              idTour={idTour}
-              checkTourNotOnGoing={checkTourNotOnGoing}
-            />
-            <Review
-              activeAccordion={!checkMobile}
-              idTour={idTour}
-              idBooking={idBooking}
-              img={imageCover}
-              checkTourNotOnGoing={checkTourNotOnGoing}
-              dataIsReview={getReview?.[0] || {}}
-            />
-          </div>
         </main>
       </div>
       <Footer />

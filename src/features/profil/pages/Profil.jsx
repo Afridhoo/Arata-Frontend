@@ -1,4 +1,4 @@
-import { UseGetMe } from "../../auth/hooks/useAuth";
+
 import {
   FiUser,
   FiMail,

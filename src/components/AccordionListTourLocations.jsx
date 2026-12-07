@@ -101,9 +101,7 @@ export function AccordionListTourLocations({
                   onClick={() => setActiveAccordion(_id)}
                 >
                   <div className="flex items-center gap-1">
-                    <span
-                      className={`${checkActive ? "text-gray-700 font-bold" : "text-gray-500"} `}
-                    >
+                    <span className="text-gray-500">
                       {typeLocation === "destination" ? "Wisata" : "Akomodasi"}
                     </span>
                     <span> {description} </span>

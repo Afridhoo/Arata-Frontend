@@ -41,6 +41,7 @@ import AddNewCategories from "./admin/AddNewCategories/AddNewCategories";
 import DetailHistories from "./guides/historiesGuide/components/DetailHistories";
 import TripShared from "./join/Trip/TripShared";
 import DetailHistoriesShared from "./join/Histories/DetailHistoriesShared";
+import JoinPage from "./join/Trip/JoinPage";
 
 const router = createBrowserRouter([
   {
@@ -57,6 +58,7 @@ const router = createBrowserRouter([
       { path: "/ProsessCheckout", Component: BookingProsess },
       { path: "/payment", Component: Payment },
       { path: "/notification", Component: Notification },
+      { path: "/sharedTrip", Component: JoinPage },
       { path: "/trip", Component: TripMe },
       { path: "/tripMe", Component: TripDocumentation },
       { path: "/tripMe/:id", Component: TripMeId },
