@@ -36,7 +36,7 @@ export function UseUpdateDestinationHandle() {
       });
     },
     onError: (err) => {
-      toast.error("Gagal Menghapus Dokumentasi", {
+      toast.error("Gagal Mengedit Dokumentasi", {
         description: err.response.data.message,
       });
     },

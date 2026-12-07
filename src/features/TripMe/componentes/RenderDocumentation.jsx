@@ -3,11 +3,17 @@ import { CarouselPhotoDisplay } from "@/components/CarouselPhotoDisplay";
 import LabelHeader from "@/components/LabelHeader";
 import { useNavigate } from "react-router-dom";
 
-export default function RenderDocumentation({ idTour, getImgDocumentation }) {
+export default function RenderDocumentation({
+  idTour,
+  getImgDocumentation,
+
+  idShared,
+}) {
   const navigate = useNavigate();
 
   function handleSeeAllDoc() {
-    navigate(`/Documentation/${idTour}`);
+    if (idShared) navigate(`/DocumentationShared/${idTour}/shared/${idShared}`);
+    else navigate(`/Documentation/${idTour}`);
   }
   return (
     <div className="mt-25 ">

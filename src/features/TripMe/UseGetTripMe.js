@@ -3,7 +3,7 @@ import {
   DeleteReviewGuide,
   GetTripMe,
   PostReviewGuide,
-} from "./ServicesGetTripMe";
+} from "./componentes/ServicesGetTripMe";
 import { toast } from "sonner";
 
 export function UseGetTripMe({ enabled }) {

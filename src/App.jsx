@@ -39,7 +39,8 @@ import Services from "./pages/Services";
 import { Toaster } from "./components/ui/sonner";
 import AddNewCategories from "./admin/AddNewCategories/AddNewCategories";
 import DetailHistories from "./guides/historiesGuide/components/DetailHistories";
-
+import TripShared from "./join/Trip/TripShared";
+import DetailHistoriesShared from "./join/Histories/DetailHistoriesShared";
 
 const router = createBrowserRouter([
   {
@@ -59,9 +60,11 @@ const router = createBrowserRouter([
       { path: "/trip", Component: TripMe },
       { path: "/tripMe", Component: TripDocumentation },
       { path: "/tripMe/:id", Component: TripMeId },
+      { path: "/tripShared/:id", Component: TripShared },
       { path: "/favorite", Component: Favorite },
       { path: "/services", Component: Services },
       { path: "/Documentation/:id", Component: DetailHistories },
+      { path: "/DocumentationShared/:idTour/shared/:idShared", Component: DetailHistoriesShared },
     ],
   },
   {

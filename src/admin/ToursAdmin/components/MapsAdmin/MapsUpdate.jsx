@@ -93,6 +93,8 @@ export default function MapsUpdate({
     const cheking = concatValue.find((el) => el._id === idLocation && el.image);
     const getConcatVal = concatValue.find((el) => el._id === idLocation);
 
+
+    
     if (cheking) {
       DeleteLocation({ idTour, idLocation, setConcatValue });
       handleDeleteLine(cheking);

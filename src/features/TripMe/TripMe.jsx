@@ -3,6 +3,7 @@ import { UseGetTripMe } from "./UseGetTripMe";
 import { useState } from "react";
 import RenderListQuickFastInfo from "./componentes/RenderListQuickFastInfo";
 import {
+  ArrowUpRightSquareIcon,
   LucideBadgeMinus,
   LucideBus,
   LucideCalendar1,
@@ -36,6 +37,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 
 import LabelHeader from "@/components/LabelHeader";
 import RenderDocumentation from "./componentes/RenderDocumentation";
+import { Button } from "@/components/ui/button";
 
 export default function TripMe() {
   const { isUserNotLogin } = useAuth();
@@ -58,7 +60,7 @@ export default function TripMe() {
       />
     );
 
-  const { getTourTrip, getGuideReview, getReview } = Trip || {};
+  const { getTourTrip, getGuideReview, getReview, inviteCode } = Trip || {};
 
   const activeTrip = getTourTrip?.[0] || {};
 
@@ -92,6 +94,8 @@ export default function TripMe() {
     idBooking,
     _id: idTour,
   } = activeTrip || {};
+
+  console.log(inviteCode);
 
   const { destination, hotel } = locations || [];
   const { trip } = documentation || {};
@@ -151,6 +155,19 @@ export default function TripMe() {
   const formatFinalGuide = formatGuide?.map((el) => el.value);
   const getGuideHandle = formatFinalGuide?.filter((el) => el.isActiveHandle);
 
+  function handleShareLink() {
+    const shareUrl =
+      typeof window !== "undefined"
+        ? `${window.location.origin}/tripShared/${inviteCode}`
+        : "";
+
+    navigator.clipboard.writeText(shareUrl);
+
+    toast.success("Berhasil Mengcopy URL", {
+      description: "Silahkan Berikan URL Ke Rombongan Anda",
+    });
+  }
+
   return (
     <>
       <div className=" bg-white min-h-screen font-sans antialiased ">
@@ -166,6 +183,12 @@ export default function TripMe() {
         />
 
         <main className="max-w-5xl mx-auto px-6 sm:px-8">
+          <div className="mt-5">
+            <Button onClick={handleShareLink}>
+              Bagikan Link Perjalanan <ArrowUpRightSquareIcon />
+            </Button>
+          </div>
+
           <div className="grid gap-5 border-b pb-10 mt-20">
             <LabelHeader title={"Tour Aktif"} desc={"Perjalanan Anda"} />
 
