@@ -35,10 +35,13 @@ import MapLocationTour from "@/components/Maps/MapLocationTour";
 import { useState } from "react";
 import { AccordionListTourLocations } from "@/components/AccordionListTourLocations";
 import RenderDocumentation from "../TripMe/componentes/RenderDocumentation";
+import { UseGetMe } from "../auth/hooks/useAuth";
 
 export default function TripMeId() {
   const { id } = useParams();
   const { isPending, data, error } = UseGetMeDocId(id);
+  const { data: DataMe } = UseGetMe();
+
   const [isFullMap, setIsFullMap] = useState(null);
 
   if (isPending) return <NewLoading />;
@@ -58,9 +61,12 @@ export default function TripMeId() {
     dataGuide,
     trip,
     userBooking,
-
+    userBookingJoined = [],
     guideReview,
+    _id: idDoc,
   } = data[0];
+
+  const checkIsJoin = userBookingJoined.includes(DataMe?._id);
 
   const {
     name,
@@ -86,6 +92,14 @@ export default function TripMeId() {
   const { hotel, destination } = locations;
   const { statusUserBooking, totalUserCompleted, totalUserIncompleted } =
     userBooking[0];
+
+  const handleReduceNum = (val) =>
+    userBooking.reduce((acc, cur) => acc + cur[val], 0);
+  const calcUserCompleted = handleReduceNum("totalUserCompleted");
+  const calcUserNotCompleted = handleReduceNum("totalUserIncompleted");
+
+
+  console.log(userBooking)
 
   const { destination: idDestGroup } = trip?.[trip?.length - 1] || {};
   const getActiveLocation = [...destination, ...hotel]?.find(
@@ -138,7 +152,7 @@ export default function TripMeId() {
         img={imageCover}
         startLocName={description || ""}
         nameTour={name}
-        subval={`Selesai ${dateFinished && formatDateId(dateFinished)}`}
+        subval={` ${dateFinished ? `Selesai ${dateFinished && formatDateId(dateFinished)} ` : `Wisata Dituju ${getActiveLocation?.description || ""}`}  `}
       />
 
       {dateFinished && (
@@ -173,12 +187,12 @@ export default function TripMeId() {
               <RenderListQuickFastInfo
                 title={"Hadir"}
                 Icon={<LucideUserCheck2 width={18} />}
-                value={`${totalUserCompleted} Orang`}
+                value={`${calcUserCompleted} Orang`}
               />
               <RenderListQuickFastInfo
                 title={"Tidak Hadir"}
                 Icon={<LucideUserX2 width={18} />}
-                value={`${totalUserIncompleted} Orang`}
+                value={`${calcUserNotCompleted} Orang`}
               />
 
               <RenderListQuickFastInfo
@@ -288,7 +302,10 @@ export default function TripMeId() {
           />
         </div>
 
-        <RenderDocumentation idTour={idTour} getImgDocumentation={getImg} />
+        <RenderDocumentation
+          getImgDocumentation={getImg}
+          idDocumentation={idDoc}
+        />
 
         <div className="mt-30">
           <TourGuides guide={formatNewGuide} noBadge={true} />
@@ -311,6 +328,7 @@ export default function TripMeId() {
             guide={formatNewGuide}
             dataGuideIsReview={formatOldGuide}
             idBooking={idBooking}
+            isJoinedUser={checkIsJoin}
             idTour={idTour}
             idDoc={id}
             checkTourNotOnGoing={checkTourNotOnGoing}

@@ -95,10 +95,8 @@ export default function TripMe() {
     _id: idTour,
   } = activeTrip || {};
 
-  console.log(inviteCode);
-
   const { destination, hotel } = locations || [];
-  const { trip } = documentation || {};
+  const { trip, _id: idDocumentation } = documentation || {};
   const { date, description: descStart, time = [] } = startLocation || {};
 
   const getTime = (s) =>
@@ -283,7 +281,7 @@ export default function TripMe() {
 
           {getImgDocumentation?.length > 0 && (
             <RenderDocumentation
-              idTour={idTour}
+              idDocumentation={idDocumentation}
               getImgDocumentation={getImgDocumentation}
             />
           )}

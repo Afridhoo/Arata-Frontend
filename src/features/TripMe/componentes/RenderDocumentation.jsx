@@ -4,16 +4,15 @@ import LabelHeader from "@/components/LabelHeader";
 import { useNavigate } from "react-router-dom";
 
 export default function RenderDocumentation({
-  idTour,
+  idInvite,
   getImgDocumentation,
-
-  idShared,
+  idDocumentation,
 }) {
   const navigate = useNavigate();
 
   function handleSeeAllDoc() {
-    if (idShared) navigate(`/DocumentationShared/${idTour}/shared/${idShared}`);
-    else navigate(`/Documentation/${idTour}`);
+    if (idInvite) navigate(`/Documentation/Shared/${idInvite}`);
+    else navigate(`/Documentation/${idDocumentation}`);
   }
   return (
     <div className="mt-25 ">

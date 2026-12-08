@@ -40,8 +40,9 @@ import { Toaster } from "./components/ui/sonner";
 import AddNewCategories from "./admin/AddNewCategories/AddNewCategories";
 import DetailHistories from "./guides/historiesGuide/components/DetailHistories";
 import TripShared from "./join/Trip/TripShared";
-import DetailHistoriesShared from "./join/Histories/DetailHistoriesShared";
-import JoinPage from "./join/Trip/JoinPage";
+
+import JoinPage from "./join/Joins/JoinPage";
+import HistoriesJoin from "./join/Histories/HistoriesJoin";
 
 const router = createBrowserRouter([
   {
@@ -66,7 +67,8 @@ const router = createBrowserRouter([
       { path: "/favorite", Component: Favorite },
       { path: "/services", Component: Services },
       { path: "/Documentation/:id", Component: DetailHistories },
-      { path: "/DocumentationShared/:idTour/shared/:idShared", Component: DetailHistoriesShared },
+      { path: "/Documentation/Shared/:id", Component: HistoriesJoin },
+      
     ],
   },
   {

@@ -1,5 +1,5 @@
 import { useParams } from "react-router-dom";
-import { UseGetTripShared, UseSaveTripShared } from "./UseGetTripShared";
+import { UseGetTripShared } from "./UseGetTripShared";
 import {
   LucideBadgeMinus,
   LucideBus,
@@ -26,8 +26,9 @@ import LabelHeader from "@/components/LabelHeader";
 import { useState } from "react";
 import RenderListQuickFastInfo from "@/features/TripMe/componentes/RenderListQuickFastInfo";
 import RenderDocumentation from "@/features/TripMe/componentes/RenderDocumentation";
-import UserInvite from "./compontents/UserInvite";
+import UserInvite from "../Joins/compontents/UserInvite";
 import { UseGetMe } from "@/features/auth/hooks/useAuth";
+import { UseSaveTripShared } from "../Joins/UsePostSaveTrip";
 
 export default function TripShared() {
   const { id } = useParams();
@@ -52,6 +53,8 @@ export default function TripShared() {
     );
 
   const { getTourTrip, inviteCode, userInvite } = Trip || {};
+
+  
 
   const activeTrip = getTourTrip?.[0] || {};
 
@@ -87,7 +90,7 @@ export default function TripShared() {
   } = activeTrip || {};
 
   const { destination, hotel } = locations || [];
-  const { trip } = documentation || {};
+  const { trip, _id: idDoc } = documentation || {};
   const { date, description: descStart, time = [] } = startLocation || {};
 
   const getTime = (s) =>
@@ -258,9 +261,8 @@ export default function TripShared() {
 
           {getImgDocumentation?.length > 0 && (
             <RenderDocumentation
-              idTour={idTour}
-              idShared={inviteCode}
-              isShared={true}
+              idInvite={inviteCode}
+              idDocumentation={idDoc}
               getImgDocumentation={getImgDocumentation}
             />
           )}

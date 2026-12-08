@@ -1,6 +1,5 @@
 import { useState } from "react";
 import {
-
   ChevronLeft,
   ChevronRight,
   Camera,
@@ -9,31 +8,30 @@ import {
   LucideUsers,
   LucideX,
 } from "lucide-react";
+import NewLoading from "@/components/loading/NewLoading";
+import { Link, useParams } from "react-router-dom";
 
 import { BadgeSimpleUse } from "@/components/BadgeSimpleUse";
-
-import { Button } from "@/components/ui/button";
-import { formatDateId } from "@/utils/convertDate";
-import BadgePerStatusLocations from "@/components/BadgePerStatusLocations";
-
-import { Link, useParams } from "react-router-dom";
 import LabelHeader from "@/components/LabelHeader";
+import HeaderInfo from "@/guides/historiesGuide/componentesPopup/HeaderInfo";
+import BadgePerStatusLocations from "@/components/BadgePerStatusLocations";
+import { formatDateId } from "@/utils/convertDate";
 import AvatarSimpleUse from "@/components/AvatarSimpleUse";
 import { CarouselPhotoDisplay } from "@/components/CarouselPhotoDisplay";
-import NewLoading from "@/components/loading/NewLoading";
-import HeaderInfo from "@/guides/historiesGuide/componentesPopup/HeaderInfo";
-import { UseGetHistoriesShared } from "./UseGetHistoriesShared";
+import { Button } from "@/components/ui/button";
+import { UseGetHistoriesShared } from "./UseGetHistoriesJoin";
 
-export default function DetailHistoriesShared() {
-  const { idTour, idShared } = useParams();
+export default function HistoriesJoin() {
+  const { id } = useParams();
+
   const { data: DetailHistories, isPending } = UseGetHistoriesShared({
-    idTour,
-    idShared,
+    idJoin: id,
   });
+
+
+
   const [pagination, setPagination] = useState(0);
-
   if (isPending) return <NewLoading />;
-
   if (!DetailHistories || DetailHistories.length === 0) return null;
 
   const paginationValue = DetailHistories[0] || {};
