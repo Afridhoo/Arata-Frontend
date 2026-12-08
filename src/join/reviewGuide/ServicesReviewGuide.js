@@ -5,3 +5,11 @@ export async function PostReviewGuideShared({ value }) {
 
   return response.data;
 }
+
+export async function DeleteReviewGuideShared({ id }) {
+
+
+  const response = await callAxiosApi.delete(`guideReview/shared/${id}`, );
+
+  return response.data;
+}

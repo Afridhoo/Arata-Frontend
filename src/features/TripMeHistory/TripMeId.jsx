@@ -67,6 +67,8 @@ export default function TripMeId() {
   } = data[0];
 
   const checkIsJoin = userBookingJoined.includes(DataMe?._id);
+ 
+
 
   const {
     name,

@@ -15,7 +15,10 @@ import {
 import NewLoading from "./loading/NewLoading";
 import { UseGetMe } from "@/features/auth/hooks/useAuth";
 import { toast } from "sonner";
-import { UsePostReviewGuideShared } from "@/join/reviewGuide/UseReviewGuide";
+import {
+  UseDeleteReviewGuideShared,
+  UsePostReviewGuideShared,
+} from "@/join/reviewGuide/UseReviewGuide";
 
 export default function ReviewGuide({
   guide,
@@ -31,8 +34,11 @@ export default function ReviewGuide({
   const { mutate: DeleteReviewGuide, isPending } = UseDeleteReviewGuide(idDoc);
   const { mutate: InsertReviewGuide, isPending: loadPost } =
     UsePostReviewGuide(idDoc);
+
   const { mutate: InsertReviewGuideShared, isPending: loadPostSharedReview } =
     UsePostReviewGuideShared(idDoc);
+  const { mutate: DeleteReviewGuideShared, isPending: LoadDeleteShared } =
+    UseDeleteReviewGuideShared(idDoc);
 
   const { data: dataMe } = UseGetMe();
 
@@ -63,10 +69,14 @@ export default function ReviewGuide({
     setIsActiveStar(getDefaultRating);
   }, [dataGuideIsReview]);
 
-  if (isPending || loadPost || loadPostSharedReview) return <NewLoading />;
+  if (isPending || loadPost || loadPostSharedReview || LoadDeleteShared)
+    return <NewLoading />;
 
   function handleDeleteReview(idGuide) {
-    DeleteReviewGuide({ id: [idGuide, idBooking] });
+    if (!isJoinedUser) DeleteReviewGuide({ id: [idGuide, idBooking] });
+    else DeleteReviewGuideShared({ id: [idGuide, idBooking] });
+
+    reset();
   }
 
   function handleReview(data) {
