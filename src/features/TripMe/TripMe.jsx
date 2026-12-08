@@ -311,6 +311,7 @@ export default function TripMe() {
             <Review
               activeAccordion={!checkMobile}
               idTour={idTour}
+              
               idBooking={idBooking}
               img={imageCover}
               checkTourNotOnGoing={checkTourNotOnGoing}

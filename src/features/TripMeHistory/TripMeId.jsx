@@ -337,6 +337,7 @@ export default function TripMeId() {
           />
           <Review
             idTour={idTour}
+            isJoinedUser={checkIsJoin}
             idDoc={id}
             idBooking={idBooking}
             dataIsReview={reviewTour?.[0] || {}}

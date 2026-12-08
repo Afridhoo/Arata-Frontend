@@ -13,6 +13,10 @@ import NewLoading from "./loading/NewLoading";
 import { UseGetMe } from "@/features/auth/hooks/useAuth";
 import AccordionUse from "./AccordionUse";
 import { DataAccordionActiveTrip } from "./DataAccordion";
+import {
+  UseCreateReviewShared,
+  UseDeleteReviewShared,
+} from "@/join/reviewTour/UseReviewTour";
 
 export default function Review({
   idTour,
@@ -21,13 +25,21 @@ export default function Review({
   idDoc,
   checkTourNotOnGoing,
   activeAccordion,
+  isJoinedUser,
 }) {
   const { mutate: DeleteReview, isPending } = UseDeleteReview(idDoc);
   const { mutate: InsertReview, isPending: loadPost } = UseCreateReview(idDoc);
+
+  const { mutate: InsertReviewShared, isPending: LoadPostShared } =
+    UseCreateReviewShared(idDoc);
+  const { mutate: DeleteReviewShared, isPending: LoadDeleteShared } =
+    UseDeleteReviewShared(idDoc);
+
   const { data: dataMe } = UseGetMe();
 
   function handlePostReview(value) {
-    InsertReview({ value: value });
+    if (!isJoinedUser) InsertReview({ value });
+    else InsertReviewShared({ value });
   }
 
   const { message, rating, _id } = dataIsReview || {};
@@ -44,10 +56,12 @@ export default function Review({
     }
   }, [dataIsReview]);
 
-  if (isPending || loadPost) return <NewLoading />;
+  if (isPending || loadPost || LoadPostShared || LoadDeleteShared)
+    return <NewLoading />;
 
   function handleDeleteReview() {
-    DeleteReview({ id: _id });
+    if (!isJoinedUser) DeleteReview({ id: _id });
+    else DeleteReviewShared({ id: _id });
   }
 
   function handleReview() {
