@@ -43,6 +43,7 @@ import TripShared from "./join/Trip/TripShared";
 
 import JoinPage from "./join/Joins/JoinPage";
 import HistoriesJoin from "./join/Histories/HistoriesJoin";
+import AccpetUserJoined from "./features/accpetUserJoined/AccpetUserJoined";
 
 const router = createBrowserRouter([
   {
@@ -68,7 +69,7 @@ const router = createBrowserRouter([
       { path: "/services", Component: Services },
       { path: "/Documentation/:id", Component: DetailHistories },
       { path: "/Documentation/Shared/:id", Component: HistoriesJoin },
-      
+      { path: "/acceptUserJoined", Component: AccpetUserJoined },
     ],
   },
   {

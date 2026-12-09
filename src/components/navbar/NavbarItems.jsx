@@ -38,6 +38,13 @@ export function NavbarItems(isUserNotLogin) {
       icon: <LucideNavigation size={16} />,
       mobile: true,
     },
+    {
+      name: "Rombongan",
+      path: "/acceptUserJoined",
+      render: isUserNotLogin,
+      icon: <LucideNavigation size={16} />,
+      mobile: true,
+    },
 
     {
       name: "Histori",

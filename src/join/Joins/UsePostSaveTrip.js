@@ -6,12 +6,13 @@ export function UseSaveTripShared() {
   return useMutation({
     mutationFn: SaveTripShared,
     onSuccess: () => {
-      toast.success("Berhasil Menyimpan Data Perjalanan", {
-        description: "Silahkan Cek Halaman Perjalanan Aktif Anda",
+      toast.success("Berhasil Mengirim Permintaan Bergabung", {
+        description:
+          "Silahkan hubungi Teman Anda Untuk Menerima Permintaan Bergabung Anda",
       });
     },
     onError: (err) => {
-      toast.error("Gagal Menyimpan Data Perjalanan", {
+      toast.error("Gagal Mengirim Permintaan Bergabung", {
         description: err.response.data.message,
       });
     },
