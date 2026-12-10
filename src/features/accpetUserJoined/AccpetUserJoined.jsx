@@ -1,6 +1,7 @@
 import Footer from "@/components/Footer/Footer";
 
 import {
+  UseDeleteAcceptUserJoined,
   UseGetUserJoinedMe,
   UsePostAcceptUserJoined,
 } from "./UseAccpetUserJoined";
@@ -14,10 +15,12 @@ import MeJoined from "./components/MeJoined";
 export default function AccpetUserJoined() {
   const { data, isPending } = UseGetUserJoinedMe();
   const { mutate: PostAccept, isPending: LoadPost } = UsePostAcceptUserJoined();
+  const { mutate: DeleteAccept, isPending: LoadDelete } =
+    UseDeleteAcceptUserJoined();
 
   const [isActiveParentTab, setIsActiveParentTab] = useState("joined");
 
-  if (isPending || LoadPost) return <NewLoading />;
+  if (isPending || LoadPost || LoadDelete) return <NewLoading />;
 
   const tabsTrigger = [
     { value: "accept", label: "Disetujui" },
@@ -26,15 +29,12 @@ export default function AccpetUserJoined() {
   ];
 
   function handleCancelUserJoined(id) {
-    console.log(id);
+    DeleteAccept({ idUserJoinDelayed: id });
   }
 
   function handleConfirmUserJoined(id) {
-
     PostAccept({ idUserJoinDelayed: id });
   }
-
-  console.log(data);
 
   return (
     <>

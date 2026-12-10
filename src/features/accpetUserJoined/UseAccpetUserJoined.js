@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
+  DeleteAcceptUserJoined,
   GetUserJoinedMe,
   PostAcceptUserJoined,
 } from "./ServicesAcceptUserJoined";
@@ -30,3 +31,26 @@ export function UsePostAcceptUserJoined() {
     },
   });
 }
+
+
+export function UseDeleteAcceptUserJoined() {
+  const query = useQueryClient();
+
+  return useMutation({
+    mutationFn: DeleteAcceptUserJoined,
+    onSuccess: () => {
+      query.invalidateQueries({ queryKey: ["UserJoinedMe"] });
+      toast.success(
+        "Berhasil Menghapus User Tidak Untuk Bergabung Ke Rombongan",
+        { description: "Anda Masih Bisa Menonaktifkannya" },
+      );
+    },
+    onError: (err) => {
+      toast.error("Gagal Menghapus User Lain Untuk Tidak Lagi Bergabung Ke Rombongan", {
+        description: err.response.data.message,
+      });
+    },
+  });
+}
+
+

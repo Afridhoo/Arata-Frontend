@@ -23,17 +23,18 @@ export function DialogDelete({
   defaultCss,
   icon,
   textSubmit,
+  styleBtn
 }) {
   return (
     <AlertDialog>
       <AlertDialogTrigger
         render={
           <Button
-            className={`cursor-pointer ${!defaultCss && " h-6 rounded-full text-xs"}`}
+            className={`cursor-pointer ${styleBtn} ${!defaultCss && " h-6 rounded-full text-xs"}`}
             variant={defaultVariant || "destructive"}
           >
-            {icon}
             {text}
+            {icon}
           </Button>
         }
       />

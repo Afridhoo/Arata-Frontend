@@ -10,7 +10,9 @@ export default function UserJoined({
 }) {
   const { data: me } = UseGetMe();
   const status = (stats) =>
-    data?.filter((s) => s.userInvite._id === me._id && s.statusAccept === stats);
+    data?.filter(
+      (s) => s.userInvite._id === me._id && s.statusAccept === stats,
+    );
 
   return (
     <Tabs defaultValue="pending" className="w-full gap-6">
@@ -45,7 +47,7 @@ export default function UserJoined({
         <TabsContent value="accept" className="flex flex-col gap-4">
           {status("accept")?.map((item, i) => (
             <RequestCard
-             
+              textCancel={"Batalkan"}
               handleCancel={handleCancel}
               key={i}
               item={item}
@@ -59,6 +61,7 @@ export default function UserJoined({
             <RequestCard
               handleConfirm={handleConfirm}
               handleCancel={handleCancel}
+              textConfrim={"Setujui Kembali"}
               key={i}
               item={item}
             />

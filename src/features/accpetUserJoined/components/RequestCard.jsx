@@ -1,15 +1,22 @@
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 
 import AvatarSimpleUse from "@/components/AvatarSimpleUse";
-import { FiClock, FiMapPin, FiX } from "react-icons/fi";
+import { FiClock, FiMapPin } from "react-icons/fi";
 import { formatDateId } from "@/utils/convertDate";
-import { LucideBadgeCheck, LucideCheckCircle2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { LucideBadgeCheck, LucideCheckCircle2, LucideX, LucideXCircle } from "lucide-react";
+
 import { DialogSimpleUse } from "@/components/DialogSimpleUse";
 import { STATUS_BADGE } from "./StatusBade";
 import { Badge } from "@/components/ui/badge";
+import { DialogDelete } from "@/components/DialogDelete";
 
-export default function RequestCard({ item, handleCancel, handleConfirm , textConfrim ,textCancel }) {
+export default function RequestCard({
+  item,
+  handleCancel,
+  handleConfirm,
+  textConfrim,
+  textCancel,
+}) {
   const {
     statusAccept,
     tourData,
@@ -18,11 +25,13 @@ export default function RequestCard({ item, handleCancel, handleConfirm , textCo
     _id,
     confirmAt,
     userInvite,
+    canceledAt,
   } = item || {};
   const { name, photo } = userJoined || {};
   const { name: tourName } = tourData || {};
   const { name: nameUserInvite, photo: photoUserInvite } = userInvite || {};
   const badge = STATUS_BADGE[statusAccept];
+
 
   return (
     <Card className="rounded-2xl border border-gray-200 bg-white shadow-xs ring-0 py-0">
@@ -50,6 +59,12 @@ export default function RequestCard({ item, handleCancel, handleConfirm , textCo
                   <span>Disetujui : {formatDateId(confirmAt)}</span>
                 </p>
               )}
+              {canceledAt && (
+                <p className="inline-flex items-center gap-1.5 text-xs text-gray-800 tabular-nums">
+                  <LucideXCircle className="size-3.5 shrink-0" />
+                  <span>Dibatalkan : {formatDateId(canceledAt)}</span>
+                </p>
+              )}
             </div>
           </div>
 
@@ -73,21 +88,23 @@ export default function RequestCard({ item, handleCancel, handleConfirm , textCo
 
       <CardFooter className="bg-transparent border-t border-gray-100 px-5 sm:px-6 py-3.5 flex items-center justify-end gap-2.5">
         {handleCancel && (
-          <Button
-            type="button"
-            onClick={() => handleCancel(_id)}
-            variant="outline"
-            className="rounded-full h-9 px-5 text-sm font-medium text-red-600 border-gray-200 hover:bg-red-50 hover:text-red-700 hover:border-red-200"
-          >
-            <FiX className="size-4" />
-            <span>{textCancel || "Tolak"}</span>
-          </Button>
+          <DialogDelete
+            text={textCancel || "Tolak"}
+            title={`Yakin Ingin Membatalkan Permintaan Gabung ${name}`}
+            desc={
+              "User Yang Anda Batalkan Tidak Akan Mendapatkan Aksess Ke Perjalanan Anda Sampai Anda Mengkonfirmasi Lagi Pada Tab Ditolak"
+            }
+            defaultCss={true}
+            styleBtn={"rounded-full"}
+            icon={<LucideX />}
+            onSubmit={() => handleCancel(_id)}
+          />
         )}
 
         {handleConfirm && (
           <DialogSimpleUse
             btnText={textConfrim || "Konfirmasi"}
-            title={`Yakin Ingin Konfirmasi ${name}`}
+            title={`Yakin Ingin Konfirmasi Permintaan ${name}`}
             desc={
               "User Yang Anda Konfirmasi Akan Mendapatkan Aksess Ke Perjalanan Anda"
             }

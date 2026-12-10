@@ -7,9 +7,21 @@ export async function GetUserJoinedMe() {
 }
 
 export async function PostAcceptUserJoined({ idUserJoinDelayed }) {
-  const response = await callAxiosApi.post("userJoinedDelayed/acceptUserJoined", {
-    idUserJoinDelayed,
-  });
+  const response = await callAxiosApi.post(
+    "userJoinedDelayed/acceptUserJoined",
+    {
+      idUserJoinDelayed,
+    },
+  );
+
+  return response.data;
+}
+
+export async function DeleteAcceptUserJoined({ idUserJoinDelayed }) {
+  const response = await callAxiosApi.delete(
+    "userJoinedDelayed/acceptUserJoined",
+    { data: { idUserJoinDelayed } },
+  );
 
   return response.data;
 }
