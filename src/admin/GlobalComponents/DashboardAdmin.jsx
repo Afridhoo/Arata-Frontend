@@ -8,14 +8,19 @@ import { SectionCards } from "@/components/section-cards";
 import { LucideLineChart } from "lucide-react";
 import { DataCardDashboardAdmin } from "@/components/Dashboard/admin/DataCard";
 import Headline from "@/components/Headline";
+import { useState } from "react";
 
 export default function DashboardAdmin() {
-  const { data: StatsBooking } = UseGetStatsBooking();
+  const [timeRange, setTimeRange] = useState("3months");
+  const { data: StatsBooking, isPending } = UseGetStatsBooking({
+    rangeChart: timeRange,
+  });
   const { data: UserMe } = UseGetMe();
-  if (!StatsBooking) return <NewLoading />;
+
+  if (isPending) return <NewLoading />;
 
   const info = DataCardDashboardAdmin({ data: StatsBooking });
-  console.log(StatsBooking);
+
   return (
     <div className="p-10 pt-5">
       <Headline
@@ -27,7 +32,11 @@ export default function DashboardAdmin() {
         <SectionCards value={info} />
       </div>
 
-      <Page dataChart={StatsBooking?.getDataPerMonth} />
+      <Page
+        dataChart={StatsBooking?.getDataPerMonth}
+        setTimeRange={setTimeRange}
+        timeRange={timeRange}
+      />
     </div>
   );
 }

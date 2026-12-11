@@ -28,7 +28,6 @@ export default function BookingAdmin() {
   const getStats = GetStatsBooking();
 
   const [valEditForm, setValEditForm] = useState(null);
-
   if (isPending) return <NewLoading />;
 
   const filterVal = Booking?.map((el) => ({

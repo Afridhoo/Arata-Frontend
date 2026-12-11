@@ -1,4 +1,3 @@
-
 import { UseGetStatsBooking } from "../../hooks/useBookingAdmin";
 import { formatCurrencyId } from "../../../../utils/convertCurrency";
 import {
@@ -7,7 +6,6 @@ import {
   LucideListPlus,
   LucideListX,
   LucideMapPinCheckInside,
-
   LucideUserCheck2,
   LucideUserMinus2,
   LucideUserPlus2,
@@ -16,7 +14,9 @@ import {
 } from "lucide-react";
 
 export function GetStatsBooking() {
-  const { data: StatsBooking, isLoading } = UseGetStatsBooking();
+  const { data: StatsBooking, isLoading } = UseGetStatsBooking({
+    rangeChart: "",
+  });
 
   if (!StatsBooking || isLoading) return;
 

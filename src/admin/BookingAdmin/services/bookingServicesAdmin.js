@@ -14,8 +14,9 @@ export async function GetAllBooking({ page, filter }) {
   return bookings.data.data.bookings;
 }
 
-export async function GetStatsBooking() {
-  const stats = await callAxiosApi.get(`booking/getRevenue`);
-
+export async function GetStatsBooking({ rangeChart }) {
+  const stats = await callAxiosApi.get(`booking/getRevenue`, {
+    params: { rangeChart },
+  });
   return stats.data.data;
 }

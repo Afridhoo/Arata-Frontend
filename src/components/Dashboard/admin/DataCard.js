@@ -13,6 +13,7 @@ import {
 import { formatCurrencyId } from "@/utils/convertCurrency";
 
 export function DataCardDashboardAdmin({ data }) {
+  if (!data) return [];
   const {
     cancelledBooking,
     confirmedBooking,
@@ -21,7 +22,7 @@ export function DataCardDashboardAdmin({ data }) {
     revenueBooking,
     totalBooking,
   } = data;
-  
+
   const info = [
     {
       title: "User Booking",
