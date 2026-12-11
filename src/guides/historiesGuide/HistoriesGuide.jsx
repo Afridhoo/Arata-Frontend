@@ -7,6 +7,7 @@ import TableBookingAdmin from "@/admin/BookingAdmin/components/BookingAdmin/Tabl
 import TablesAdmin from "@/admin/GlobalComponents/TablesAdmin";
 import { infoHistories } from "./InfoHistories";
 import { useNavigate } from "react-router-dom";
+import { DownloadExcel } from "@/utils/DownloadExcel";
 
 export default function HistoriesGuide() {
   const { data: HistoriesMe } = UseGetHistoriesMe();
@@ -59,6 +60,14 @@ export default function HistoriesGuide() {
   function handleEdit(id) {
     navigate(`/Documentation/${id}`);
   }
+  function handleDownloadExcel() {
+    DownloadExcel({
+      tableHead,
+      filterVal,
+      nameFile: "data-histories-guide",
+      nameWorkSheet: "data-histories",
+    });
+  }
 
   return (
     <div className="p-10 pt-5">
@@ -68,9 +77,11 @@ export default function HistoriesGuide() {
         Icon={LucideLineChart}
         role={"Guide"}
         NoActiveSearchTab={true}
+        handleDownloadExcel={handleDownloadExcel}
       />
 
       <TableBookingAdmin
+        textBtn={"Lihat"}
         valueTable={filterVal}
         handleEdit={handleEdit}
         tableHead={tableHead}

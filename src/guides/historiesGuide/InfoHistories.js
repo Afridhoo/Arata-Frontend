@@ -29,7 +29,7 @@ export const infoHistories = ({ value }) => {
       footerIcon: LucideStarCheck,
     },
     {
-      title: "Rating Diterima",
+      title: "Total User Memberikan Rating",
       subValue: `${ratingsQuantity} `,
       icon: LucideUserCheck,
       footerTitle: `${ratingsQuantity} Diberikan Oleh User`,

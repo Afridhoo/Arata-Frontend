@@ -19,13 +19,12 @@ import NewLoading from "@/components/loading/NewLoading";
 import PaginationSimpel from "@/components/PaginationSimpel";
 import { useSearchParams } from "react-router-dom";
 import { GetParams } from "@/features/tours/components/Params";
+import { DownloadExcel } from "@/utils/DownloadExcel";
 
 export default function ToursAdmin() {
   const [page, setPage] = useState(1);
   const [paramsFilter] = useSearchParams();
   const params = GetParams(paramsFilter);
-  
-
 
   const { data: DataTourAndCategories, isPending: LoadTour } = UseGetTours({
     page,
@@ -95,6 +94,15 @@ export default function ToursAdmin() {
     "Tour Aktif",
   ];
 
+  function handleDownloadExcel() {
+    DownloadExcel({
+      tableHead,
+      filterVal,
+      nameFile: "data-tours",
+      nameWorkSheet: "tour",
+    });
+  }
+
   return (
     <div className="p-10 pt-5">
       {isActivePost && (
@@ -120,6 +128,7 @@ export default function ToursAdmin() {
         setIsActivePost={handleIsActivePost}
         Icon={FiMapPin}
         role={"Admin"}
+        handleDownloadExcel={handleDownloadExcel}
         params={params}
         categories={categories}
       />

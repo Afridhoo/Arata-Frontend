@@ -15,6 +15,7 @@ import PaginationSimpel from "@/components/PaginationSimpel";
 import { useSearchParams } from "react-router-dom";
 import { GetParamsDateTour } from "@/features/tours/components/Params";
 import { formatDateId } from "@/utils/convertDate";
+import { DownloadExcel } from "@/utils/DownloadExcel";
 
 export default function SetDateTour() {
   const [page, setPage] = useState(1);
@@ -85,6 +86,15 @@ export default function SetDateTour() {
     setIsActivePopup(null);
   }
 
+  function handleDownloadExcel() {
+    DownloadExcel({
+      tableHead,
+      filterVal: valueTable,
+      nameFile: "data-tanggalKeberangkatan&Pemandu",
+      nameWorkSheet: "tanggalKeberangkatan&Pemandu",
+    });
+  }
+
   return (
     <div className="p-10 pt-5">
       {isActivePopup && (
@@ -101,6 +111,7 @@ export default function SetDateTour() {
         setIsActive={setIsActive}
         isActive={isActive}
         setDate={true}
+        handleDownloadExcel={handleDownloadExcel}
         params={params}
       />
 

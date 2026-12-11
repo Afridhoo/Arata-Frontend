@@ -1,6 +1,5 @@
 import { useState } from "react";
 import {
-
   ChevronLeft,
   ChevronRight,
   Camera,
@@ -23,11 +22,12 @@ import { CarouselPhotoDisplay } from "@/components/CarouselPhotoDisplay";
 import NewLoading from "@/components/loading/NewLoading";
 
 export default function DetailHistories() {
-  const { id  } = useParams();
+  const { id } = useParams();
   const { data: DetailHistories, isPending } = UseGetHistoriesMeId({ id });
 
   const [pagination, setPagination] = useState(0);
   if (isPending) return <NewLoading />;
+
   if (!DetailHistories || DetailHistories.length === 0) return null;
 
   const paginationValue = DetailHistories[0] || {};

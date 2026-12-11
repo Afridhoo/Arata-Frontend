@@ -24,6 +24,7 @@ export default function TableBookingAdmin({
   tableHead,
   handleDelete,
   deleteType,
+  textBtn
 }) {
   const messageDelete = {
     tour: {
@@ -71,7 +72,7 @@ export default function TableBookingAdmin({
                       className={"cursor-pointer"}
                       onClick={() => handleEdit(id)}
                     >
-                      Edit
+                      {textBtn || "Edit"}
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                     {handleDelete && deleteType && (

@@ -12,6 +12,7 @@ import NewLoading from "@/components/loading/NewLoading";
 import { useSearchParams } from "react-router-dom";
 import { GetParamsBooking } from "@/features/tours/components/Params";
 import PaginationSimpel from "@/components/PaginationSimpel";
+import { DownloadExcel } from "@/utils/DownloadExcel";
 
 export default function BookingAdmin() {
   const [pagination, setPagination] = useState(1);
@@ -71,6 +72,14 @@ export default function BookingAdmin() {
     setValEditForm(null);
   }
 
+  function handleDownloadExcel() {
+    DownloadExcel({
+      tableHead,
+      filterVal: filterVal,
+      nameFile: "data-booking",
+      nameWorkSheet: "booking",
+    });
+  }
   return (
     <div className="p-10 pt-5">
       {valEditForm && (
@@ -88,6 +97,7 @@ export default function BookingAdmin() {
           stats={getStats}
           params={params}
           Icon={FiCalendar}
+          handleDownloadExcel={handleDownloadExcel}
         />
       )}
 

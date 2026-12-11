@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import TabsWithIcon from "@/components/TabsWithIcon";
 import { useLocation } from "react-router-dom";
 import FilterAddNewGuide from "../AddNewGuide/components/FilterAddNewGuide";
+import { LucideFileDown } from "lucide-react";
 
 export default function TablesAdmin({
   headline,
@@ -21,7 +22,7 @@ export default function TablesAdmin({
   params = {},
   handleSeeUser,
   setDate,
-
+  handleDownloadExcel,
   tabs,
   setIsActiveTabs,
 }) {
@@ -34,6 +35,12 @@ export default function TablesAdmin({
       <SectionCards value={stats} />
 
       <div className="flex flex-wrap gap-5 justify-between border-b border-gray-300 pb-3">
+        {handleDownloadExcel && (
+          <Button onClick={handleDownloadExcel} variant="outline">
+            Download Excel <LucideFileDown />
+          </Button>
+        )}
+
         {tabs && <TabsWithIcon tabs={tabs} onClickTabs={setIsActiveTabs} />}
 
         <div className=" gap-2 flex-wrap flex items-center">

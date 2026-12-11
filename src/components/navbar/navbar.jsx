@@ -15,9 +15,7 @@ export default function Navbar() {
   const navigate = useNavigate();
   const isMobile = useIsMobile();
   const { pathname } = useLocation();
-  const { isUserNotLogin, user } = useAuth();
-
-  if (user?.role === "guide") navigate("/AccountMe", { replace: true });
+  const { isUserNotLogin } = useAuth();
 
   const navbar = NavbarItems(isUserNotLogin);
   const { navItems, navUserNotLogin: NotLogin, navMobile } = navbar;

@@ -10,6 +10,7 @@ import { UseSearchUser, UseUpdateRoleUser } from "./UseAddNewGuide";
 import { GetParamsAddNewGuide } from "@/features/tours/components/Params";
 import PaginationSimpel from "@/components/PaginationSimpel";
 import NewLoading from "@/components/loading/NewLoading";
+import { DownloadExcel } from "@/utils/DownloadExcel";
 
 export default function AddNewGuide() {
   const [pagination, setPagination] = useState(1);
@@ -25,6 +26,8 @@ export default function AddNewGuide() {
   const [valueUser, setValueUser] = useState(null);
 
   if (isPending) return <NewLoading />;
+
+  console.log(params);
 
   const tableHead = [
     "name",
@@ -42,13 +45,11 @@ export default function AddNewGuide() {
       el.email,
       el.telphone,
       el.role,
-      el.isActiveTrip,
+      el.isActiveTrip ? "Berjalan" : "Tidak Booking",
       el.active ? "Aktif" : "Nonaktif",
       formatDateId(el.createAt, true),
     ],
   }));
-
-  
 
   function handleEdit(idUser) {
     const getUser = ResultSearch?.find((el) => el._id === idUser);
@@ -64,6 +65,17 @@ export default function AddNewGuide() {
     handleCancel();
   }
 
+  function handleDownloadExcel() {
+    const name = params?.role ? `data-user-role${params.role}` : "dataAll-user";
+
+    DownloadExcel({
+      tableHead,
+      filterVal,
+      nameFile: name,
+      nameWorkSheet: name,
+    });
+  }
+
   return (
     <div className="p-10 pt-5">
       {valueUser && (
@@ -74,7 +86,12 @@ export default function AddNewGuide() {
         />
       )}
 
-      <TablesAdmin headline={"Handle User"} Icon={FiUsers} params={params} />
+      <TablesAdmin
+        headline={"Handle User"}
+        Icon={FiUsers}
+        params={params}
+        handleDownloadExcel={handleDownloadExcel}
+      />
 
       <TableBookingAdmin
         valueTable={filterVal}
