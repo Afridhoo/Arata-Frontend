@@ -21,6 +21,9 @@ export function DataCardDashboardAdmin({ data }) {
     pendingBooking,
     revenueBooking,
     totalBooking,
+
+    guideExistTotals,
+    guideOnGoingTotals,
   } = data;
 
   const info = [
@@ -71,6 +74,22 @@ export function DataCardDashboardAdmin({ data }) {
       footerIcon: LucideWallet,
       footerTitle: "Total Pendapatan Booking",
       footerDesc: "Seluruh Total Dengan Status Confirmed",
+    },
+    {
+      title: "Total Guide Terdaftar",
+      val: guideExistTotals ?? "-",
+      icon: LucideUserPlus2,
+      footerIcon: LucideUserCheck2,
+      footerTitle: "Guide Terdaftar",
+      footerDesc: "Jumlah keseluruhan guide yang terdaftar",
+    },
+    {
+      title: "Guide Sedang Bertugas",
+      val: guideOnGoingTotals ?? "-",
+      icon: LucideMapPinCheckInside,
+      footerIcon: LucideMapPinCheckInside,
+      footerTitle: "Guide Aktif",
+      footerDesc: "Jumlah guide yang sedang memandu tour",
     },
   ];
   return info;

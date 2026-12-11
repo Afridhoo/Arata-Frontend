@@ -16,6 +16,7 @@ import {
 export function GetStatsBooking() {
   const { data: StatsBooking, isLoading } = UseGetStatsBooking({
     rangeChart: "",
+    calendarRange: "",
   });
 
   if (!StatsBooking || isLoading) return;

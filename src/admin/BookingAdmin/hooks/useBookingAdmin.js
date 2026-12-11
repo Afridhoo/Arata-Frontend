@@ -33,9 +33,9 @@ export function UseGetAllBooking({ page, filter }) {
   });
 }
 
-export function UseGetStatsBooking({ rangeChart }) {
+export function UseGetStatsBooking({ rangeChart  , calendarRange}) {
   return useQuery({
-    queryKey: ["AdminStatsBooking", rangeChart ],
-    queryFn: () => GetStatsBooking({ rangeChart }),
+    queryKey: ["AdminStatsBooking", rangeChart  , calendarRange],
+    queryFn: () => GetStatsBooking({ rangeChart  , calendarRange}),
   });
 }

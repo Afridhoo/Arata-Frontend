@@ -24,7 +24,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { formatDateId } from "@/utils/convertDate";
 import CalendarDashboardAdmin from "./Dashboard/admin/CalendarDashboardAdmin";
 import { Button } from "./ui/button";
@@ -47,7 +46,13 @@ const chartConfig = {
   },
 };
 
-export function ChartAreaInteractive({ dataChart, setTimeRange, timeRange }) {
+export function ChartAreaInteractive({
+  dataChart,
+  setTimeRange,
+  timeRange,
+  setCalendarRange,
+  calendarRange,
+}) {
   const isMobile = useIsMobile();
   const [isActiveFilter, setIsActiveFilter] = React.useState();
 
@@ -60,24 +65,27 @@ export function ChartAreaInteractive({ dataChart, setTimeRange, timeRange }) {
   return (
     <Card className="@container/card">
       <CardHeader>
-        <CardTitle>Total Pendapatan</CardTitle>
+        <CardTitle>Diagram Pendapatan</CardTitle>
         <CardDescription>
-          <span className="hidden @[540px]/card:block">
-            Total Untuk {timeRange}
-          </span>
+          {calendarRange?.from && calendarRange?.to && (
+            <span className="hidden @[540px]/card:block">
+              Total Dari {formatDateId(calendarRange.from, true, true)} -{" "}
+              {formatDateId(calendarRange.to, true, true)}
+            </span>
+          )}
         </CardDescription>
         <CardAction className="flex items-center gap-4 flex-wrap">
-          <div
-            className="relative transition-all"
-            onMouseLeave={() => setIsActiveFilter(false)}
-            onMouseEnter={() => setIsActiveFilter(true)}
-          >
-            <Button variant="outline">
+          <div className="relative transition-all">
+            <Button onClick={() => setIsActiveFilter(true)} variant="outline">
               Filter <LucideFilter />
             </Button>
             {isActiveFilter && (
               <div className="absolute z-[9999]  ">
-                <CalendarDashboardAdmin />
+                <CalendarDashboardAdmin
+                  setIsActiveFilter={setIsActiveFilter}
+                  setCalendarRange={setCalendarRange}
+                  calendarRange={calendarRange}
+                />
               </div>
             )}
           </div>
@@ -87,6 +95,7 @@ export function ChartAreaInteractive({ dataChart, setTimeRange, timeRange }) {
             onValueChange={(value) => {
               if (value !== null) {
                 setTimeRange(value);
+                setCalendarRange({ from: new Date(), to: null });
               }
             }}
           >
@@ -120,7 +129,7 @@ export function ChartAreaInteractive({ dataChart, setTimeRange, timeRange }) {
           >
             <ChartContainer
               config={chartConfig}
-              className="aspect-auto h-[250px] w-full"
+              className="aspect-auto h-[300px] w-full"
             >
               <AreaChart
                 data={dataChart}

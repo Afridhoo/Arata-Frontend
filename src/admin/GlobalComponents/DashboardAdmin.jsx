@@ -1,5 +1,3 @@
-import NewLoading from "@/components/loading/NewLoading";
-
 import { UseGetStatsBooking } from "../BookingAdmin/hooks/useBookingAdmin";
 import Page from "@/components/Dashboard/admin/PageDashboard";
 
@@ -12,14 +10,16 @@ import { useState } from "react";
 
 export default function DashboardAdmin() {
   const [timeRange, setTimeRange] = useState("3months");
-  const { data: StatsBooking, isPending } = UseGetStatsBooking({
+  const [calendarRange, setCalendarRange] = useState("");
+
+  const { data: Stats } = UseGetStatsBooking({
     rangeChart: timeRange,
+    calendarRange,
   });
   const { data: UserMe } = UseGetMe();
-
-  if (isPending) return <NewLoading />;
-
-  const info = DataCardDashboardAdmin({ data: StatsBooking });
+  console.log(Stats)
+  
+  const info = DataCardDashboardAdmin({ data: Stats });
 
   return (
     <div className="p-10 pt-5">
@@ -33,9 +33,11 @@ export default function DashboardAdmin() {
       </div>
 
       <Page
-        dataChart={StatsBooking?.getDataPerMonth}
+        setCalendarRange={setCalendarRange}
+        dataChart={Stats?.getDataPerMonth}
         setTimeRange={setTimeRange}
         timeRange={timeRange}
+        calendarRange={calendarRange}
       />
     </div>
   );
