@@ -5,14 +5,7 @@ import {
   UseUpdateCategories,
 } from "./UseCategories";
 
-import {
-  LucideCircleSlash2,
-  Tag,
-  FolderKanban,
-  Archive,
-  LucideCheck,
-  LucideTrash2,
-} from "lucide-react";
+import { LucideCircleSlash2, FolderKanban, LucideTrash2 } from "lucide-react";
 
 import EmptyAndForm2fileds from "@/components/EmptyAndForm2fileds";
 import NewLoading from "@/components/loading/NewLoading";
@@ -217,7 +210,6 @@ export default function AddNewCategories() {
           }
           badge={"Tidak Aktif"}
         />
-
       )}
     </div>
   );

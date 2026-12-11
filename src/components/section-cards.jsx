@@ -22,14 +22,14 @@ export function SectionCards({ value }) {
             </CardTitle>
             <CardAction>
               <Badge variant="outline">
-                {<el.icon />}
+                {el.icon && <el.icon />}
                 {el.subValue}
               </Badge>
             </CardAction>
           </CardHeader>
           <CardFooter className="flex-col items-start gap-1.5 text-sm">
             <div className="line-clamp-1 flex gap-2 font-medium items-center">
-              <el.footerIcon className="size-4" />
+              {el.footerIcon && <el.footerIcon className="size-4" />}
               {el.footerTitle}
             </div>
             <div className="text-muted-foreground">{el.footerDesc}</div>

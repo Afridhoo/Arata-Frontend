@@ -10,7 +10,7 @@ import {
   UseGetUpdateTour,
   UseInsertTour,
 } from "../hooks/useTourAdmin";
-import PopupPostTour from "../components/PopupPostTour";
+import PopupPostTour from "../components/PopUpComponentes/PopupPostTour";
 
 import { formatCurrencyId } from "../../../utils/convertCurrency";
 import { FiMapPin } from "react-icons/fi";
