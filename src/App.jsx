@@ -98,7 +98,7 @@ const router = createBrowserRouter([
     path: "/guide",
     Component: SidebarGuides,
     children: [
-      { index: true, Component: DashboardGuide },
+      // { index: true, Component: DashboardGuide },
       { path: "tambahSkill", Component: UpdateSkill },
       { path: "updateStatusTour", Component: UpdateTourStatus },
       { path: "historiesGuide", Component: HistoriesGuide },

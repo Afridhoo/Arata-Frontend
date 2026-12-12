@@ -2,7 +2,7 @@ import { formatDateId } from "../../../utils/convertDate";
 import { UseGetTours } from "../hooks/useTours";
 import { FiCalendar, FiFlag, FiUser, FiClock, FiHeart } from "react-icons/fi";
 import { AiFillStar } from "react-icons/ai";
-import { Link,  useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 
 import { FaHotel } from "react-icons/fa";
 import HoverCardUse from "@/components/HoverCardUse";
@@ -64,7 +64,7 @@ export default function Tours() {
                     className="w-full h-full  object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
                 )}
-                <div className=" absolute  md:top-6 top-2 right-1  md:right-6">
+                {/* <div className=" absolute  md:top-6 top-2 right-1  md:right-6">
                   {User ? (
                     <HoverCardUse
                       Render={
@@ -86,7 +86,7 @@ export default function Tours() {
                       text={<FiHeart className="text-l" stroke="orange" />}
                     />
                   )}
-                </div>
+                </div> */}
               </header>
 
               <div className="md:p-6 p-3    flex flex-col">

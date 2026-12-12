@@ -1,37 +1,31 @@
-import { ChartAreaInteractive } from "@/components/chart-area-interactive";
-import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import { ChartAreaInteractive } from "@/components/Dashboard/admin/chart/chart-area-interactive";
+import ChartDonut from "./chart/ChartDonut";
 
-export default function Page({
+export default function Chart({
   dataChart,
   setTimeRange,
   timeRange,
   setCalendarRange,
   calendarRange,
+  stats,
 }) {
   return (
-    <SidebarProvider
-      style={{
-        "--sidebar-width": "calc(var(--spacing) * 72)",
-        "--header-height": "calc(var(--spacing) * 12)",
-      }}
-    >
-      <SidebarInset>
-        <div className="flex flex-1 flex-col">
-          <div className="@container/main flex flex-1 flex-col gap-2">
-            <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
-              <div className="px-4 lg:px-6 ">
-                <ChartAreaInteractive
-                  calendarRange={calendarRange}
-                  dataChart={dataChart}
-                  setTimeRange={setTimeRange}
-                  timeRange={timeRange}
-                  setCalendarRange={setCalendarRange}
-                />
-              </div>
-            </div>
+    <div className="flex flex-1 flex-col">
+      <div className="@container/main flex flex-1 flex-col gap-2">
+        <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
+          <div className="grid grid-cols-1 gap-4 mt-20 md:grid-cols-2">
+            <ChartDonut stats={stats} />
+
+            <ChartAreaInteractive
+              calendarRange={calendarRange}
+              dataChart={dataChart}
+              setTimeRange={setTimeRange}
+              timeRange={timeRange}
+              setCalendarRange={setCalendarRange}
+            />
           </div>
         </div>
-      </SidebarInset>
-    </SidebarProvider>
+      </div>
+    </div>
   );
 }

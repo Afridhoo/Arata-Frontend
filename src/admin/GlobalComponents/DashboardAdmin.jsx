@@ -1,5 +1,4 @@
 import { UseGetStatsBooking } from "../BookingAdmin/hooks/useBookingAdmin";
-import Page from "@/components/Dashboard/admin/PageDashboard";
 
 import { UseGetMe } from "@/features/auth/hooks/useAuth";
 import { SectionCards } from "@/components/section-cards";
@@ -7,6 +6,7 @@ import { LucideLineChart } from "lucide-react";
 import { DataCardDashboardAdmin } from "@/components/Dashboard/admin/DataCard";
 import Headline from "@/components/Headline";
 import { useState } from "react";
+import Chart from "@/components/Dashboard/admin/PageDashboard";
 
 export default function DashboardAdmin() {
   const [timeRange, setTimeRange] = useState("3months");
@@ -17,8 +17,7 @@ export default function DashboardAdmin() {
     calendarRange,
   });
   const { data: UserMe } = UseGetMe();
-  console.log(Stats)
-  
+
   const info = DataCardDashboardAdmin({ data: Stats });
 
   return (
@@ -31,9 +30,9 @@ export default function DashboardAdmin() {
       <div className="mt-10">
         <SectionCards value={info} />
       </div>
-
-      <Page
+      <Chart
         setCalendarRange={setCalendarRange}
+        stats={Stats}
         dataChart={Stats?.getDataPerMonth}
         setTimeRange={setTimeRange}
         timeRange={timeRange}

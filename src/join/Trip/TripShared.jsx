@@ -34,18 +34,23 @@ export default function TripShared() {
   const { id } = useParams();
 
   const { data: UserIsExist } = UseGetMe();
-  const { data: Trip, isPending } = UseGetTripShared({ id });
+  const { data: Trip, isPending, error } = UseGetTripShared({ id });
   const { mutate: SaveTrip } = UseSaveTripShared();
 
   const [isFullMap, setIsFullMap] = useState(null);
 
   if (isPending) return <NewLoading />;
 
+
+
   if (!Trip)
     return (
       <EmptySimpleUse
         title={"Tidak Ada Perjalanan Aktif"}
-        desc={"Code Yang Kamu Masukan Salah , Silahkan Cek Lagi"}
+        desc={
+          error?.response?.data?.message ||
+          "Code Yang Kamu Masukan Salah , Silahkan Cek Lagi"
+        }
         link={"/tours"}
         btnText={"Booking Tour"}
         icon={<LucideMapPinOff />}
@@ -53,8 +58,6 @@ export default function TripShared() {
     );
 
   const { getTourTrip, inviteCode, userInvite } = Trip || {};
-
-  
 
   const activeTrip = getTourTrip?.[0] || {};
 

@@ -27,7 +27,7 @@ export default function SidebarGuides() {
 
   const Route = {
     navMain: [
-      { url: "/guide", icon: <LucideAlignEndHorizontal />, title: "Dashboard" },
+      // { url: "/guide", icon: <LucideAlignEndHorizontal />, title: "Dashboard" },
       {
         url: "tambahSkill",
         icon: <LucideListRestart />,

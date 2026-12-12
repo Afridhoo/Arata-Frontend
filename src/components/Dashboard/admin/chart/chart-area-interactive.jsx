@@ -25,8 +25,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { formatDateId } from "@/utils/convertDate";
-import CalendarDashboardAdmin from "./Dashboard/admin/CalendarDashboardAdmin";
-import { Button } from "./ui/button";
+import CalendarDashboardAdmin from "../CalendarDashboardAdmin";
+import { Button } from "../../../ui/button";
 import { LucideFilter } from "lucide-react";
 
 export const description = "An interactive area chart";
@@ -116,94 +116,90 @@ export function ChartAreaInteractive({
               <SelectItem value="7d" className="rounded-lg">
                 1 Minggu Terakhir
               </SelectItem>
+              <SelectItem value="year" className="rounded-lg">
+                1 Tahun Terakhir
+              </SelectItem>
             </SelectContent>
           </Select>
         </CardAction>
       </CardHeader>
+
       <CardContent className="px-2 pt-4 sm:px-6 sm:pt-6">
-        <div className="w-full overflow-x-auto">
-          <div
-            style={{
-              width: `${Math.max((dataChart?.length ?? 0) * 240, 1400)}px`,
-            }}
+        <ChartContainer
+          config={chartConfig}
+          className="aspect-auto h-[300px] w-full"
+        >
+          <AreaChart
+            data={dataChart}
+            margin={{ top: 5, right: 35, left: 35, bottom: 5 }}
           >
-            <ChartContainer
-              config={chartConfig}
-              className="aspect-auto h-[300px] w-full"
-            >
-              <AreaChart
-                data={dataChart}
-                margin={{ top: 5, right: 35, left: 35, bottom: 5 }}
-              >
-                <defs>
-                  <linearGradient id="fillDesktop" x1="0" y1="0" x2="0" y2="1">
-                    <stop
-                      offset="5%"
-                      stopColor="var(--color-desktop)"
-                      stopOpacity={1.0}
-                    />
-                    <stop
-                      offset="95%"
-                      stopColor="var(--color-desktop)"
-                      stopOpacity={0.1}
-                    />
-                  </linearGradient>
-                  <linearGradient id="fillMobile" x1="0" y1="0" x2="0" y2="1">
-                    <stop
-                      offset="5%"
-                      stopColor="var(--color-mobile)"
-                      stopOpacity={0.8}
-                    />
-                    <stop
-                      offset="95%"
-                      stopColor="var(--color-mobile)"
-                      stopOpacity={0.1}
-                    />
-                  </linearGradient>
-                </defs>
-                <CartesianGrid vertical={false} />
-                <XAxis
-                  dataKey="date"
-                  tickLine={false}
-                  axisLine={false}
-                  tickMargin={8}
-                  interval={0}
-                  tickFormatter={(value) => formatDateId(value, true)}
+            <defs>
+              <linearGradient id="fillDesktop" x1="0" y1="0" x2="0" y2="1">
+                <stop
+                  offset="5%"
+                  stopColor="var(--color-desktop)"
+                  stopOpacity={1.0}
                 />
-                <ChartTooltip
-                  cursor={false}
-                  content={
-                    <ChartTooltipContent
-                      labelFormatter={(value) => formatDateId(value, true)}
-                      indicator="dot"
-                    />
-                  }
+                <stop
+                  offset="95%"
+                  stopColor="var(--color-desktop)"
+                  stopOpacity={0.1}
                 />
-                <Area
-                  dataKey="bookings"
-                  type="natural"
-                  fill="var(--color-bookings)"
-                  stroke="var(--color-bookings)"
-                  fillOpacity={0.2}
+              </linearGradient>
+              <linearGradient id="fillMobile" x1="0" y1="0" x2="0" y2="1">
+                <stop
+                  offset="5%"
+                  stopColor="var(--color-mobile)"
+                  stopOpacity={0.8}
                 />
-                <Area
-                  dataKey="confirmedBookings"
-                  type="natural"
-                  fill="var(--color-confirmedBookings)"
-                  stroke="var(--color-confirmedBookings)"
-                  fillOpacity={0.2}
+                <stop
+                  offset="95%"
+                  stopColor="var(--color-mobile)"
+                  stopOpacity={0.1}
                 />
-                <Area
-                  dataKey="revenue"
-                  type="natural"
-                  fill="var(--color-confirmedBookings)"
-                  stroke="var(--color-confirmedBookings)"
-                  fillOpacity={0.2}
+              </linearGradient>
+            </defs>
+            <CartesianGrid vertical={false} />
+            <XAxis
+              dataKey="date"
+              tickLine={false}
+              axisLine={false}
+              tickMargin={8}
+              interval={0}
+              tickFormatter={(value) => formatDateId(value, true)}
+            />
+            <ChartTooltip
+              cursor={false}
+              content={
+                <ChartTooltipContent
+                  labelFormatter={(value) => formatDateId(value, true)}
+                  indicator="dot"
                 />
-              </AreaChart>
-            </ChartContainer>
-          </div>
-        </div>
+              }
+            />
+            <Area
+              dataKey="bookings"
+              type="natural"
+              fill="var(--color-bookings)"
+              stroke="var(--color-bookings)"
+              fillOpacity={0.2}
+            />
+            <Area
+              dataKey="confirmedBookings"
+              type="natural"
+              fill="var(--color-confirmedBookings)"
+              stroke="var(--color-confirmedBookings)"
+              fillOpacity={0.2}
+            />
+            <Area
+              dataKey="revenue"
+              type="natural"
+              fill="var(--color-confirmedBookings)"
+              stroke="var(--color-confirmedBookings)"
+              fillOpacity={0.2}
+            />
+          </AreaChart>
+        </ChartContainer>
       </CardContent>
     </Card>
   );

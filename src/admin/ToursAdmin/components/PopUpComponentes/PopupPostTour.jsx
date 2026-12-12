@@ -157,7 +157,7 @@ export default function PopupPostTour({ onCancel, onSucsess, categories }) {
           onSubmit={handleSubmit(getValue)}
           className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-white rounded-2xl shadow-2xl border border-gray-100 flex flex-col transform scale-100 transition-all duration-300"
         >
-          <Header onCancel={onCancel} label={"Create"} />
+          <Header onCancel={onCancel} label={"Tambah"} />
           <div className="p-6 md:p-8 overflow-y-auto flex-1 space-y-8">
             {/* Section 1: Informasi Tour & Kategori Utama */}
             <div className="bg-gray-50/50 p-5 rounded-2xl border border-gray-100 space-y-4">

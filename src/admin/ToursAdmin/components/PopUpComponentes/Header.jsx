@@ -7,10 +7,10 @@ export default function Header({ onCancel, label, NoSticky }) {
     >
       <div>
         <h2 className="text-xl font-bold text-gray-800 tracking-tight flex items-center gap-2">
-          {label} New Tour Information
+          {label} Tour Baru 
         </h2>
         <p className="text-xs text-gray-500 mt-0.5">
-          {label} the details of your adventure package
+          {label} Detail Untuk Menambah Kejelasan
         </p>
       </div>
       <button

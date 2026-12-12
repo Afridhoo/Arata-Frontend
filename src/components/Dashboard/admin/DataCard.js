@@ -1,13 +1,10 @@
 import {
   LucideAlertTriangle,
   LucideLineChart,
-  LucideListPlus,
-  LucideListX,
   LucideMapPinCheckInside,
   LucideUserCheck2,
   LucideUserMinus2,
   LucideUserPlus2,
-  LucideUserX2,
   LucideWallet,
 } from "lucide-react";
 import { formatCurrencyId } from "@/utils/convertCurrency";
@@ -15,65 +12,55 @@ import { formatCurrencyId } from "@/utils/convertCurrency";
 export function DataCardDashboardAdmin({ data }) {
   if (!data) return [];
   const {
-    cancelledBooking,
-    confirmedBooking,
-    finishedBooking,
     pendingBooking,
     revenueBooking,
     totalBooking,
-
     guideExistTotals,
     guideOnGoingTotals,
+    userValidTotals,
+    userDelayedTotals,
   } = data;
 
   const info = [
     {
       title: "User Booking",
-      val: totalBooking || "-",
+      val: totalBooking ?? "-",
       icon: LucideUserPlus2,
       footerIcon: LucideLineChart,
       footerTitle: "Total Booking",
       footerDesc: "Berdasarkan Data Keseluruhan",
     },
     {
-      title: "Booking Pending",
-      val: pendingBooking || "-",
+      title: "Booking Menunggu Konfirmasi",
+      val: pendingBooking ?? "-",
       icon: LucideUserMinus2,
       footerIcon: LucideAlertTriangle,
-      footerTitle: "Total Pending",
+      footerTitle: "Perlu Tindakan Admin",
       footerDesc: "Booking Belum Dikonfirmasi",
     },
     {
-      title: "Booking Dikonfirmasi",
-      val: confirmedBooking || "-",
-      icon: LucideUserCheck2,
-      footerIcon: LucideListPlus,
-      footerTitle: "Total Dikonfirmasi",
-      footerDesc: "Booking Sudah Dikonfirmasi",
-    },
-    {
-      title: "Booking Dibatalkan",
-      val: cancelledBooking || "-",
-      icon: LucideUserX2,
-      footerIcon: LucideListX,
-      footerTitle: "Total Dibatalkan",
-      footerDesc: "Booking Yang Dibatalkan User",
-    },
-    {
-      title: "Booking Sudah Selesai",
-      val: finishedBooking || "-",
-      icon: LucideMapPinCheckInside,
-      footerIcon: LucideMapPinCheckInside,
-      footerTitle: "Total Selesai",
-      footerDesc: "Berdasarkan Data Keseluruhan",
-    },
-    {
       title: "Total Pendapatan Booking",
-      val: revenueBooking ? formatCurrencyId(revenueBooking) : "-",
+      val: revenueBooking != null ? formatCurrencyId(revenueBooking) : "-",
       icon: LucideWallet,
       footerIcon: LucideWallet,
       footerTitle: "Total Pendapatan Booking",
       footerDesc: "Seluruh Total Dengan Status Confirmed",
+    },
+    {
+      title: "User Valid",
+      val: userValidTotals ?? "-",
+      icon: LucideUserCheck2,
+      footerIcon: LucideUserCheck2,
+      footerTitle: "Akun Terdaftar",
+      footerDesc: "User yang sudah memiliki akun sendiri",
+    },
+    {
+      title: "User Menunggu Verifikasi OTP",
+      val: userDelayedTotals ?? "-",
+      icon: LucideUserMinus2,
+      footerIcon: LucideAlertTriangle,
+      footerTitle: "Dalam Proses Pencocokan",
+      footerDesc: "User yang masih menunggu pencocokan kode OTP",
     },
     {
       title: "Total Guide Terdaftar",
