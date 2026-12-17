@@ -30,8 +30,12 @@ export default function Tour() {
   useEffect(() => GetTour({ id }), [id]);
   const [isFullMap, setIsFullMap] = useState(null);
   const checkMobile = useIsMobile();
+  
+  
 
   if (!tour) return <NewLoading />;
+
+
 
   const {
     guide,

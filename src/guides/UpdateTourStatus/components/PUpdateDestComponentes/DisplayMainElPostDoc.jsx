@@ -50,7 +50,7 @@ export default function DisplayMainElPostDoc({ register, value, formId }) {
           </div>
 
           <div className="p-4  flex flex-wrap  gap-4  rounded-2xl ">
-            <div className="w-fit">
+            <div className="w-xs ">
               <Note register={register(`destinations.note`)} />
             </div>
 

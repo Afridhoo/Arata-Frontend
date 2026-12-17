@@ -27,7 +27,7 @@ export default function AddNewGuide() {
 
   if (isPending) return <NewLoading />;
 
-  console.log(params);
+ 
 
   const tableHead = [
     "name",

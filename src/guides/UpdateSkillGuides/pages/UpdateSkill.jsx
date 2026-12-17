@@ -22,9 +22,6 @@ export default function UpdateSkill() {
   const { data: Guide, isPending: LoadDataGuide } = UseGetMeGuide();
   const { mutate: DeleteOneSkill, isPending: LoadDelete } = UseDeleteOneSkill();
 
-  console.log(Guide)
-
-
   if (isPending || !CategoriesTour || LoadDataGuide || LoadDelete)
     return <NewLoading />;
 

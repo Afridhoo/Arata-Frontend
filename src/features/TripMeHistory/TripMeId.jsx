@@ -101,7 +101,7 @@ export default function TripMeId() {
   const calcUserNotCompleted = handleReduceNum("totalUserIncompleted");
 
 
-  console.log(userBooking)
+  
 
   const { destination: idDestGroup } = trip?.[trip?.length - 1] || {};
   const getActiveLocation = [...destination, ...hotel]?.find(

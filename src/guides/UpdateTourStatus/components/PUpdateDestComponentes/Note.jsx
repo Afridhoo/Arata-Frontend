@@ -10,7 +10,7 @@ export default function Note({ register }) {
 
       <Textarea
         id="textarea-message"
-        className={"text-sm"}
+        className={"text-sm w-[150px] flex-wrap"}
         placeholder="Masukan Pesan Dokumentasi Disini."
         {...register}
       />
