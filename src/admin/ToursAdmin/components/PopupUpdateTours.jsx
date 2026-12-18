@@ -17,13 +17,17 @@ import { BadgeSimpleUse } from "@/components/BadgeSimpleUse";
 import { LucideMapPin, LucideMapPinCheck } from "lucide-react";
 import { SelectOptionsCombo } from "@/components/SelectOptionsCombo";
 import NormalizeCategories from "@/utils/NormalizeCategories";
+import { isPrivateVal, labelisActiveTripTour, valueIsSoldOut } from "./options";
+import { UseSearchUser } from "@/admin/AddNewGuide/UseAddNewGuide";
+import DisplayListUserAccToBookingTour from "./PopUpComponentes/DisplayListUserAccToBookingTour";
+import { SelectOptionsSimpleStateChange } from "@/components/SelectOptionsSimpleStateChange";
 export default function PopupUpdateTours({
   value,
   onSucsess,
   onCancel,
   categories,
 }) {
-  const { register, handleSubmit } = useForm();
+  const { register, handleSubmit, setValue } = useForm();
 
   const {
     name,
@@ -39,7 +43,27 @@ export default function PopupUpdateTours({
     locations,
     soldOut,
     isPrivate,
+    isActiveTripTour,
+    userPrivateId = [],
   } = value;
+
+  const [searchValue, setSearchValue] = useState("");
+  const { data, isPending } = UseSearchUser({
+    filter: {
+      searchValue,
+      _idArr: userPrivateId,
+      page: 0,
+    },
+  });
+  const { resultSearch: ResultSearch = [], userPrivate: oldUserPrivate = [] } =
+    data || {};
+
+  const validResult = ResultSearch?.filter(
+    (s) => !userPrivateId?.includes(s._id),
+  );
+
+  const [isPrivateTour, setIsPrivateTour] = useState(isPrivate);
+  const [userPrivate, setUserPrivate] = useState(userPrivateId || []);
 
   const [startCategories, setStartCategories] = useState(oldCategories);
   const [categoriesLocation, setCategoriesLocation] = useState([]);
@@ -149,19 +173,17 @@ export default function PopupUpdateTours({
     if (chekingIdxPush("imagesHotel", checkHotelUpdate))
       return renderToastErr("Hotel");
 
+    formData.append("isPrivate", isPrivateTour);
+    formData.append("userPrivateId", JSON.stringify(userPrivate));
+    
+    
+
     onSucsess(formData, _id);
   }
 
-  const valueIsSoldOut = [
-    { value: false, label: "Aktif Booking" },
-    { value: true, label: "soldOut" },
-  ];
-
   function handleCategoriesLocations(data) {
     const { value, index, type } = data;
-
     const { _id } = value;
-
     const cheking = categoriesLocation?.some(
       (el) => el.index === index && el.type === type,
     );
@@ -176,10 +198,11 @@ export default function PopupUpdateTours({
       setCategoriesLocation((t) => [...t, { _id, index, type }]);
     }
   }
-  const isPrivateVal = [
-    { label: "Private", value: true },
-    { label: "Tidak Private", value: false },
-  ];
+  function handleSetPrivate(val) {
+    setIsPrivateTour(val === "false" ? false : true);
+
+    if (val === "false") setValue("maxGroupSize", maxGroupSize);
+  }
   return (
     <div className="fixed inset-0 z-10 w-full flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm transition-opacity duration-300">
       <form
@@ -224,7 +247,6 @@ export default function PopupUpdateTours({
                   }
                 />
               </div>
-
               <div className="flex items-center gap-2">
                 <BadgeSimpleUse
                   desc={"Private Tour"}
@@ -232,10 +254,24 @@ export default function PopupUpdateTours({
                   icon={<LucideMapPin />}
                 />
 
-                <SelectOptionsSimple
+                <SelectOptionsSimpleStateChange
                   value={isPrivateVal}
-                  defaults={!!isPrivate}
-                  {...register("isPrivate")}
+                  defaults={false}
+                  setState={handleSetPrivate}
+                />
+              </div>
+
+              <div className="flex items-center gap-2">
+                <BadgeSimpleUse
+                  desc={"Tour Berjalan"}
+                  variant={"default"}
+                  icon={<LucideMapPin />}
+                />
+
+                <SelectOptionsSimple
+                  value={labelisActiveTripTour}
+                  defaults={!!isActiveTripTour}
+                  {...register("isActiveTripTour")}
                 />
               </div>
             </div>
@@ -276,11 +312,24 @@ export default function PopupUpdateTours({
                 {...register("maxGroupSize")}
               />
 
-              <Description
-                defaults={summary}
-                title={"Ringkasan Singkat"}
-                {...register("summary")}
-              />
+              <div className="flex items-center   w-full justify-between ">
+                <Description
+                  title={"Ringkasan Singkat"}
+                  {...register("summary")}
+                  sizeSmall={true}
+                  defaults={summary}
+                />
+
+                {isPrivateTour && (
+                  <DisplayListUserAccToBookingTour
+                    dataUser={validResult}
+                    setUserPrivate={setUserPrivate}
+                    oldUserPrivate={oldUserPrivate || []}
+                    userPrivate={userPrivate}
+                    setSearchValue={setSearchValue}
+                  />
+                )}
+              </div>
             </div>
           </div>
 

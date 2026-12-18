@@ -5,7 +5,7 @@ import { toast } from "sonner";
 export function UseSearchUser({ page, filter }) {
   return useQuery({
     queryKey: ["searchUser", page, filter],
-
+    retry: false,
     queryFn: () => searchUser({ page, filter }),
   });
 }

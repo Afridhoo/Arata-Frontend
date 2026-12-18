@@ -5,7 +5,12 @@ export async function searchUser({ page, filter }) {
     params: { page, ...filter },
   });
 
-  return response.data.data;
+  
+
+  return {
+    resultSearch: response?.data?.data,
+    userPrivate: response?.data?.userPrivate?.data,
+  };
 }
 
 export async function UpdateRoleUser({ value }) {

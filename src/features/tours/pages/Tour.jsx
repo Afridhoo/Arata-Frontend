@@ -1,15 +1,11 @@
 import { useParams } from "react-router-dom";
 import { UseGetOneTourById } from "../hooks/useTours";
-import { useEffect, useState } from "react";
-
+import {  useState } from "react";
 import Header from "../../../components/Header";
 import QuickFacts from "../components/TourComponents/QuickFacts";
-import TourGuides from "../../../components/TourGuides";
 import AboutTour from "../components/TourComponents/AboutTour";
 import ImgPreviewTour from "../components/TourComponents/ImgPreviewTour";
-
 import BookingTour from "../components/TourComponents/BookingTour";
-
 import Footer from "@/components/Footer/Footer";
 import AccordionUse from "@/components/AccordionUse";
 import { DataAccordion } from "@/components/DataAccordion";
@@ -26,17 +22,25 @@ import { CarouselPhotoDisplay } from "@/components/CarouselPhotoDisplay";
 export default function Tour() {
   const { id } = useParams();
 
-  const { mutate: GetTour, data: tour } = UseGetOneTourById();
-  useEffect(() => GetTour({ id }), [id]);
+  const { data: tour, isPending, error } = UseGetOneTourById({ idTour: id });
+
   const [isFullMap, setIsFullMap] = useState(null);
   const checkMobile = useIsMobile();
 
-  if (!tour) return <NewLoading />;
+  if (isPending) return <NewLoading />;
 
- 
+  if (error?.response?.data?.message === "TourPrivate")
+    return (
+      <EmptySimpleUse
+        title={"Tour ini Private , "}
+        desc={"Silahkan Akses Di Halaman Tour Private"}
+        btnText={"Ke Halaman Private"}
+        link={"/tourPrivate"}
+        icon={<LucideCircleSlashed size={20} />}
+      />
+    );
 
   const {
-    guide,
     Review,
     soldOut,
     locations,
@@ -56,12 +60,6 @@ export default function Tour() {
         icon={<LucideCircleSlashed size={20} />}
       />
     );
-
-  const normalizeDataGuide = guide?.map((el) => {
-    const { guideIdentity } = el;
-    const { name, photo } = guideIdentity;
-    return { ...el, identity: { name, photo } };
-  });
 
   const { destination, hotel } = locations || {};
   const { date, description } = startLocation || {};
@@ -110,10 +108,6 @@ export default function Tour() {
           />
 
           {date && <AccordionListTourLocations locations={concatVal} />}
-
-          {normalizeDataGuide?.length > 0 && (
-            <TourGuides guide={normalizeDataGuide} />
-          )}
 
           {Review && Review?.length > 0 && <Tesimonial TESTIMONIALS={Review} />}
 

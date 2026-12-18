@@ -37,7 +37,7 @@ export default function UpdateSkill() {
           "Silahkan Pilih Melalui Kotak Untuk Mencentang Masing Masing Skill Yang Relevan Dengan Anda",
       });
 
-    console.log(skillGuide);
+      
 
     UpdateSkill({ skillGuide });
   }

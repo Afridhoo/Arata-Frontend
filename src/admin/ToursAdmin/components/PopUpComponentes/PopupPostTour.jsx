@@ -20,6 +20,8 @@ import { LucideMapPin } from "lucide-react";
 import { SelectOptionsSimpleStateChange } from "@/components/SelectOptionsSimpleStateChange";
 import { UseSearchUser } from "@/admin/AddNewGuide/UseAddNewGuide";
 import DisplayListUserAccToBookingTour from "./DisplayListUserAccToBookingTour";
+import { isPrivateVal, labelisActiveTripTour } from "../options";
+import { SelectOptionsSimple } from "@/components/SelectOptionsSimple";
 
 export default function PopupPostTour({ onCancel, onSucsess, categories }) {
   const [searchValue, setSearchValue] = useState("");
@@ -170,11 +172,6 @@ export default function PopupPostTour({ onCancel, onSucsess, categories }) {
     }
   }
 
-  const isPrivateVal = [
-    { label: "Private", value: true },
-    { label: "Tidak Private", value: false },
-  ];
-
   function handleSetPrivate(val) {
     setIsPrivateTour(val === "false" ? false : true);
 
@@ -195,7 +192,7 @@ export default function PopupPostTour({ onCancel, onSucsess, categories }) {
                 Informasi Utama Tour & Kategori
               </h3>
 
-              <div className="flex items-center gap-4">
+                 <div className="flex mb-5  mt-5 flex-wrap gap-3 items-center">
                 <div className="flex items-center gap-2">
                   <BadgeSimpleUse
                     desc={"Kategori Utama Tour"}
@@ -220,6 +217,19 @@ export default function PopupPostTour({ onCancel, onSucsess, categories }) {
                     value={isPrivateVal}
                     defaults={false}
                     setState={handleSetPrivate}
+                  />
+                </div>
+                <div className="flex items-center gap-2">
+                  <BadgeSimpleUse
+                    desc={"Tour Berjalan"}
+                    variant={"default"}
+                    icon={<LucideMapPin />}
+                  />
+
+                  <SelectOptionsSimple
+                    value={labelisActiveTripTour}
+                    defaults={false}
+                    {...register("isActiveTripTour")}
                   />
                 </div>
               </div>

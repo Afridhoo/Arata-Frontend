@@ -70,7 +70,6 @@ export default function ToursAdmin() {
   function handleDelete(idTour) {
     DeleteTour({ idDelete: idTour });
   }
-  
 
   const filterVal = Tour?.map((el) => ({
     id: el._id,
@@ -84,8 +83,6 @@ export default function ToursAdmin() {
       `${el.isActiveTripTour ? "Aktif" : "Tidak Aktif"}`,
     ],
   }));
-
-  
 
   const tableHead = [
     "name",

@@ -1,10 +1,9 @@
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import {
   GetTourHomePage,
   GetTours,
   GetToursById,
 } from "../services/toursServices";
-import { toast } from "sonner";
 
 export function UseGetTours({ page, filter }) {
   return useQuery({
@@ -13,16 +12,12 @@ export function UseGetTours({ page, filter }) {
   });
 }
 
-export function UseGetOneTourById() {
-  const query = useQueryClient();
-  return useMutation({
-    mutationFn: GetToursById,
-    onSuccess: () => {
-      query.invalidateQueries({ queryKey: ["Tours"] });
-    },
-    onError: () => {
-      toast.error("Gagal Mendapatkan Data Tour");
-    },
+export function UseGetOneTourById({ idTour }) {
+  return useQuery({
+    queryKey: ["ToursById", idTour],
+    queryFn: () => GetToursById({ id: idTour }),
+    enabled: !!idTour,
+    retry: false,
   });
 }
 

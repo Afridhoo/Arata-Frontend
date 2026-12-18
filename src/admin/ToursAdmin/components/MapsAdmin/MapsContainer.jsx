@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import {  FiSearch } from "react-icons/fi";
+import { FiSearch } from "react-icons/fi";
 import {
   MapContainer,
   Marker,
@@ -53,12 +53,14 @@ export default function MapsContainer({
 
   const refLocations = useRef({});
 
+  
   const [position, setPosition] = useState();
   const [search, handleSearch] = useState("");
   const [saveLocation, setSaveLocation] = useState([]);
   const [polygone, setPolygone] = useState();
   const [tabs, setTabs] = useState("destination");
   const [isActive, setIsActive] = useState("");
+  
 
   useEffect(() => {
     if (!search) return;

@@ -1,4 +1,4 @@
-import { Outlet, useLocation, useNavigate } from "react-router-dom";
+import { Outlet, useLocation, } from "react-router-dom";
 import { useState } from "react";
 import Scroll from "../Scroll";
 import { useAuth } from "@/utils/AuthContext";
@@ -12,7 +12,7 @@ const handleSplit = (s) => s.split("/")[1]?.toLowerCase();
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
-  const navigate = useNavigate();
+  
   const isMobile = useIsMobile();
   const { pathname } = useLocation();
   const { isUserNotLogin } = useAuth();

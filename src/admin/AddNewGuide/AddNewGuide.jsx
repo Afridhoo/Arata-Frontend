@@ -18,16 +18,16 @@ export default function AddNewGuide() {
 
   const params = GetParamsAddNewGuide({ params: paramsFilter });
 
-  const { data: ResultSearch = [], isPending } = UseSearchUser({
+  const { data = [], isPending } = UseSearchUser({
     page: pagination,
     filter: params,
   });
+
+  const { resultSearch: ResultSearch } = data;
   const { mutate: UpdateRole } = UseUpdateRoleUser();
   const [valueUser, setValueUser] = useState(null);
 
   if (isPending) return <NewLoading />;
-
- 
 
   const tableHead = [
     "name",

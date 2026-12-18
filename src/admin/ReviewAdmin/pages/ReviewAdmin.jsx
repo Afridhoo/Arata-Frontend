@@ -6,7 +6,8 @@ export default function ReviewAdmin() {
   const { data: Review } = UseGetAllReview();
 
   if (!Review) return <NewLoading />;
-  console.log(Review);
+  
+  
 
   return <div>ReviewAdmin</div>;
 }

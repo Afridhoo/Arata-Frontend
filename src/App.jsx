@@ -44,6 +44,7 @@ import TripShared from "./join/Trip/TripShared";
 import JoinPage from "./join/Joins/JoinPage";
 import HistoriesJoin from "./join/Histories/HistoriesJoin";
 import AccpetUserJoined from "./features/accpetUserJoined/AccpetUserJoined";
+import TourPrivate from "./features/tours/pages/TourPrivate";
 
 const router = createBrowserRouter([
   {
@@ -53,6 +54,7 @@ const router = createBrowserRouter([
       { index: true, Component: Home },
       { path: "/tours", Component: Tours },
       { path: "/tour/:id", Component: Tour },
+      { path: "/tourPrivate", Component: TourPrivate },
       { path: "/signup", Component: SignUp },
       { path: "/login", Component: LogIn },
       { path: "/booking", Component: BookingMe },
