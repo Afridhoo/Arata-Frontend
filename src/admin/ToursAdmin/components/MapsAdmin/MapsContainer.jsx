@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { FiCheckCircle, FiSearch } from "react-icons/fi";
+import {  FiSearch } from "react-icons/fi";
 import {
   MapContainer,
   Marker,

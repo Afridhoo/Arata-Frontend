@@ -17,14 +17,25 @@ import ImagesCover from "./ImagesCover";
 import { BadgeSimpleUse } from "@/components/BadgeSimpleUse";
 import { LucideMapPin } from "lucide-react";
 
+import { SelectOptionsSimpleStateChange } from "@/components/SelectOptionsSimpleStateChange";
+import { UseSearchUser } from "@/admin/AddNewGuide/UseAddNewGuide";
+import DisplayListUserAccToBookingTour from "./DisplayListUserAccToBookingTour";
+
 export default function PopupPostTour({ onCancel, onSucsess, categories }) {
-  const { register, handleSubmit } = useForm();
+  const [searchValue, setSearchValue] = useState("");
+  const { data: ResultSearch = [], isPending } = UseSearchUser({
+    filter: { searchValue, role: "user" },
+  });
+
+  const { register, handleSubmit, setValue } = useForm();
   const [saveLocation, setSaveLocation] = useState();
   const [mapIsActive, setMapIsActive] = useState(null);
   const [startLocations, setStartLocations] = useState(null);
 
   const [startLocCategories, setStartCategories] = useState([]);
   const [categoriesLocations, setCategoriesLocations] = useState([]);
+  const [isPrivateTour, setIsPrivateTour] = useState(false);
+  const [userPrivate, setUserPrivate] = useState([]);
 
   const getValueLocation = (val, type) =>
     val?.filter((el) => el.typeLocation === type);
@@ -41,6 +52,12 @@ export default function PopupPostTour({ onCancel, onSucsess, categories }) {
   function getValue(value) {
     const checkValue = chekingUseForm(value);
     if (!checkValue) return;
+
+    if (isPrivateTour && userPrivate.length === 0)
+      return toast.error("Tour Private ,Silahkan Pilih Setidaknya Satu User", {
+        description:
+          "Mencentang User Berguna Agar User Tersebut Bisa Mengakses Tour",
+      });
 
     if (!chekingLength(location("hotel"), location("destination")))
       return toast.info("Silahkan Pilih Hotel Dan Juga Tempat Wisata");
@@ -123,9 +140,12 @@ export default function PopupPostTour({ onCancel, onSucsess, categories }) {
 
     formData.append("startLocation", JSON.stringify(startLocations));
     formData.append("locations", JSON.stringify(formatLocation));
-
+    formData.append("isPrivate", isPrivateTour);
     formData.append("categories", getIsValidId);
     formData.append("imageCover", imageCover?.[0]);
+
+    if (isPrivateTour)
+      formData.append("userPrivateId", JSON.stringify(userPrivate));
 
     onSucsess(formData);
   }
@@ -150,6 +170,17 @@ export default function PopupPostTour({ onCancel, onSucsess, categories }) {
     }
   }
 
+  const isPrivateVal = [
+    { label: "Private", value: true },
+    { label: "Tidak Private", value: false },
+  ];
+
+  function handleSetPrivate(val) {
+    setIsPrivateTour(val === "false" ? false : true);
+
+    if (val === "false") setValue("maxGroupSize", 30);
+  }
+
   return (
     <div>
       <div className="fixed inset-0 z-10 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm transition-opacity duration-300">
@@ -159,27 +190,41 @@ export default function PopupPostTour({ onCancel, onSucsess, categories }) {
         >
           <Header onCancel={onCancel} label={"Tambah"} />
           <div className="p-6 md:p-8 overflow-y-auto flex-1 space-y-8">
-            {/* Section 1: Informasi Tour & Kategori Utama */}
             <div className="bg-gray-50/50 p-5 rounded-2xl border border-gray-100 space-y-4">
               <h3 className="text-xs font-bold text-gray-700 uppercase tracking-wider">
                 Informasi Utama Tour & Kategori
               </h3>
 
-              <div className="flex items-center gap-2">
-                <BadgeSimpleUse
-                  desc={"Kategori Utama Tour"}
-                  variant={"default"}
-                  icon={<LucideMapPin />}
-                />
+              <div className="flex items-center gap-4">
+                <div className="flex items-center gap-2">
+                  <BadgeSimpleUse
+                    desc={"Kategori Utama Tour"}
+                    variant={"default"}
+                    icon={<LucideMapPin />}
+                  />
 
-                <SelectOptionsCombo
-                  value={GetIsValidCategories}
-                  onChange={setStartCategories}
-                  idx={0}
-                />
+                  <SelectOptionsCombo
+                    value={GetIsValidCategories}
+                    onChange={setStartCategories}
+                    idx={0}
+                  />
+                </div>
+                <div className="flex items-center gap-2">
+                  <BadgeSimpleUse
+                    desc={"Private Tour"}
+                    variant={"default"}
+                    icon={<LucideMapPin />}
+                  />
+
+                  <SelectOptionsSimpleStateChange
+                    value={isPrivateVal}
+                    defaults={false}
+                    setState={handleSetPrivate}
+                  />
+                </div>
               </div>
 
-              <div className=" flex   items-center   mt-10 gap-5 mb-5 flex-wrap">
+              <div className=" flex items-center mt-10 gap-5 mb-5 flex-wrap">
                 <InputUseForm
                   label="Nama Tour"
                   Icon={FiType}
@@ -199,7 +244,9 @@ export default function PopupPostTour({ onCancel, onSucsess, categories }) {
                 <InputUseForm
                   label="Maksimal Grup"
                   Icon={FiUsers}
+                  disabled={isPrivateTour === false}
                   placeholder="Max.Booking"
+                  defaults={30}
                   type="number"
                   {...register("maxGroupSize")}
                 />
@@ -211,11 +258,22 @@ export default function PopupPostTour({ onCancel, onSucsess, categories }) {
                   type="number"
                   {...register("price")}
                 />
-                <Description
-                  title={"Ringkasan Singkat"}
-                  {...register("summary")}
-                  sizeSmall={true}
-                />
+                <div className="flex items-center   w-full justify-between ">
+                  <Description
+                    title={"Ringkasan Singkat"}
+                    {...register("summary")}
+                    sizeSmall={true}
+                  />
+
+                  {isPrivateTour && (
+                    <DisplayListUserAccToBookingTour
+                      dataUser={ResultSearch}
+                      setUserPrivate={setUserPrivate}
+                      userPrivate={userPrivate}
+                      setSearchValue={setSearchValue}
+                    />
+                  )}
+                </div>
               </div>
             </div>
 

@@ -6,8 +6,10 @@ import {
 export function SelectOptionsSimple({ value, defaults = null, ...props }) {
   return (
     <NativeSelect defaultValue={defaults} {...props}>
-      {value?.map((el) => (
-        <NativeSelectOption value={el.value}>{el.label}</NativeSelectOption>
+      {value?.map((el, i) => (
+        <NativeSelectOption key={i} value={el.value}>
+          {el.label}
+        </NativeSelectOption>
       ))}
     </NativeSelect>
   );

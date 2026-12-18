@@ -10,16 +10,19 @@ export default function InputUseForm({
   Icon,
   placeholder,
   type,
+
+  disabled,
   defaults = null,
   ...props
 }) {
   return (
     <Field className="md:max-w-sm">
       <FieldLabel htmlFor="inline-start-input">{label}</FieldLabel>
-      <InputGroup >
+
+      <InputGroup>
         <InputGroupInput
+          disabled={disabled}
           placeholder={placeholder}
-          type={type}
           defaultValue={defaults}
           accept={type === "file" && "image/*"}
           {...props}
@@ -27,7 +30,9 @@ export default function InputUseForm({
         <InputGroupAddon>
           <Icon />
         </InputGroupAddon>
-        <InputGroupAddon className={"hidden md:block"} align="inline-end">{label}</InputGroupAddon>
+        <InputGroupAddon className={"hidden md:block"} align="inline-end">
+          {label}
+        </InputGroupAddon>
       </InputGroup>
     </Field>
   );

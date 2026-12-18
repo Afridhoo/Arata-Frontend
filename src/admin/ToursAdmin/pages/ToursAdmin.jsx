@@ -70,6 +70,7 @@ export default function ToursAdmin() {
   function handleDelete(idTour) {
     DeleteTour({ idDelete: idTour });
   }
+  
 
   const filterVal = Tour?.map((el) => ({
     id: el._id,
@@ -80,9 +81,11 @@ export default function ToursAdmin() {
       el.slot,
       `${el.locations.destination.length} Lokasi`,
       `${el.maxGroupSize - el.slot || 0} Users`,
-      `${el.isActiveTour ? "Aktif" : "Tidak Aktif"}`,
+      `${el.isActiveTripTour ? "Aktif" : "Tidak Aktif"}`,
     ],
   }));
+
+  
 
   const tableHead = [
     "name",
@@ -91,7 +94,7 @@ export default function ToursAdmin() {
     "slot",
     "Destination",
     "UserBooking",
-    "Tour Aktif",
+    "Berjalan",
   ];
 
   function handleDownloadExcel() {

@@ -1,22 +1,16 @@
 import { formatDateId } from "../../../utils/convertDate";
 import { UseGetTours } from "../hooks/useTours";
-import { FiCalendar, FiFlag, FiUser, FiClock, FiHeart } from "react-icons/fi";
+import { FiCalendar, FiFlag, FiUser, FiClock } from "react-icons/fi";
 import { AiFillStar } from "react-icons/ai";
 import { Link, useSearchParams } from "react-router-dom";
-
 import { FaHotel } from "react-icons/fa";
-import HoverCardUse from "@/components/HoverCardUse";
-import { UseCreateFavorite } from "@/features/favorite/UseFavorite";
-import { UseGetMe } from "@/features/auth/hooks/useAuth";
 import NewLoading from "@/components/loading/NewLoading";
 import { formatCurrencyId } from "@/utils/convertCurrency";
 import { LucideUserCheck2 } from "lucide-react";
-import CtaUserNeedLogin from "@/components/CtaUserNeedLogin";
 import Footer from "@/components/Footer/Footer";
 import PaginationSimpel from "@/components/PaginationSimpel";
 import { useState } from "react";
 import FilterList from "../components/FilterList";
-
 import { GetParams } from "../components/Params";
 import { Button } from "@/components/ui/button";
 
@@ -31,16 +25,9 @@ export default function Tours() {
     filter: params,
   });
 
-  const { data: User } = UseGetMe();
-  const { mutate: InsertFavorite } = UseCreateFavorite();
-
   if (isPending) return <NewLoading />;
   const { tour, categories } = ToursData || [];
-
-  function handleFavorite(_id) {
-    const value = { tour: _id, user: User?._id };
-    InsertFavorite({ value });
-  }
+  const getNotPrivateTour = tour?.filter((s) => !s.isPrivate);
 
   return (
     <div className="min-h-screen bg-white">
@@ -51,7 +38,7 @@ export default function Tours() {
       </div>
 
       <div className="grid mb-10 grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-8 px-4 md:px-8 pb-16  max-w-7xl mx-auto">
-        {tour?.map((el, idx) => {
+        {getNotPrivateTour?.map((el, idx) => {
           return (
             <article
               key={idx}
@@ -64,29 +51,6 @@ export default function Tours() {
                     className="w-full h-full  object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
                 )}
-                {/* <div className=" absolute  md:top-6 top-2 right-1  md:right-6">
-                  {User ? (
-                    <HoverCardUse
-                      Render={
-                        <div
-                          className=" bg-white shadow-gray-800  flex items-center gap-2  cursor-pointer backdrop-blur-md px-2 rounded-full py-2 "
-                          onClick={() => handleFavorite(el._id)}
-                        >
-                          <FiHeart
-                            className="text-l"
-                            fill={"white"}
-                            stroke="orange"
-                          />
-                        </div>
-                      }
-                      RenderText={"Simpan Ke Favorite"}
-                    />
-                  ) : (
-                    <CtaUserNeedLogin
-                      text={<FiHeart className="text-l" stroke="orange" />}
-                    />
-                  )}
-                </div> */}
               </header>
 
               <div className="md:p-6 p-3    flex flex-col">

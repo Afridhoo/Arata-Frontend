@@ -14,7 +14,7 @@ import { filterBy } from "../../utils/FormatMapView";
 import { toast } from "sonner";
 import { SelectOptionsSimple } from "@/components/SelectOptionsSimple";
 import { BadgeSimpleUse } from "@/components/BadgeSimpleUse";
-import { LucideMapPinCheck } from "lucide-react";
+import { LucideMapPin, LucideMapPinCheck } from "lucide-react";
 import { SelectOptionsCombo } from "@/components/SelectOptionsCombo";
 import NormalizeCategories from "@/utils/NormalizeCategories";
 export default function PopupUpdateTours({
@@ -38,7 +38,7 @@ export default function PopupUpdateTours({
     startLocation,
     locations,
     soldOut,
-    isActiveTour,
+    isPrivate,
   } = value;
 
   const [startCategories, setStartCategories] = useState(oldCategories);
@@ -156,10 +156,6 @@ export default function PopupUpdateTours({
     { value: false, label: "Aktif Booking" },
     { value: true, label: "soldOut" },
   ];
-  const valueIsActiveTour = [
-    { value: true, label: "Aktif" },
-    { value: false, label: "Non Aktif" },
-  ];
 
   function handleCategoriesLocations(data) {
     const { value, index, type } = data;
@@ -180,7 +176,10 @@ export default function PopupUpdateTours({
       setCategoriesLocation((t) => [...t, { _id, index, type }]);
     }
   }
-
+  const isPrivateVal = [
+    { label: "Private", value: true },
+    { label: "Tidak Private", value: false },
+  ];
   return (
     <div className="fixed inset-0 z-10 w-full flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm transition-opacity duration-300">
       <form
@@ -194,7 +193,7 @@ export default function PopupUpdateTours({
             <h3 className="text-xs font-bold text-gray-700 uppercase tracking-wider">
               Informasi Utama Tour
             </h3>
-            <div className="flex mb-5  mt-5 gap-10 items-center">
+            <div className="flex mb-5  mt-5 flex-wrap gap-3 items-center">
               <div className="flex items-center gap-2">
                 <BadgeSimpleUse
                   desc={"Status Booking "}
@@ -208,19 +207,7 @@ export default function PopupUpdateTours({
                   {...register("soldOut")}
                 />
               </div>
-              <div className="flex items-center gap-2">
-                <BadgeSimpleUse
-                  desc={"Status Tour"}
-                  icon={<LucideMapPinCheck />}
-                  variant={"default"}
-                />
 
-                <SelectOptionsSimple
-                  value={valueIsActiveTour}
-                  defaults={isActiveTour}
-                  {...register("isActiveTour")}
-                />
-              </div>
               <div className="flex items-center gap-2">
                 <BadgeSimpleUse
                   desc={"Kategori Utama Tour"}
@@ -235,6 +222,20 @@ export default function PopupUpdateTours({
                     GetIsValidCategories?.find((e) => e._id === oldCategories)
                       ?.label
                   }
+                />
+              </div>
+
+              <div className="flex items-center gap-2">
+                <BadgeSimpleUse
+                  desc={"Private Tour"}
+                  variant={"default"}
+                  icon={<LucideMapPin />}
+                />
+
+                <SelectOptionsSimple
+                  value={isPrivateVal}
+                  defaults={!!isPrivate}
+                  {...register("isPrivate")}
                 />
               </div>
             </div>
