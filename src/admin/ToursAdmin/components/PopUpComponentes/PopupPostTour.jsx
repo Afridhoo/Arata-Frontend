@@ -25,9 +25,10 @@ import { SelectOptionsSimple } from "@/components/SelectOptionsSimple";
 
 export default function PopupPostTour({ onCancel, onSucsess, categories }) {
   const [searchValue, setSearchValue] = useState("");
-  const { data: ResultSearch = [], isPending } = UseSearchUser({
-    filter: { searchValue, role: "user" },
+  const { data = [], isPending } = UseSearchUser({
+    filter: { searchValue },
   });
+  const { resultSearch: ResultSearch = [] } = data || {};
 
   const { register, handleSubmit, setValue } = useForm();
   const [saveLocation, setSaveLocation] = useState();
@@ -192,7 +193,7 @@ export default function PopupPostTour({ onCancel, onSucsess, categories }) {
                 Informasi Utama Tour & Kategori
               </h3>
 
-                 <div className="flex mb-5  mt-5 flex-wrap gap-3 items-center">
+              <div className="flex mb-5  mt-5 flex-wrap gap-3 items-center">
                 <div className="flex items-center gap-2">
                   <BadgeSimpleUse
                     desc={"Kategori Utama Tour"}

@@ -52,9 +52,11 @@ export default function PopupUpdateTours({
     filter: {
       searchValue,
       _idArr: userPrivateId,
-      page: 0,
+    
     },
   });
+ 
+
   const { resultSearch: ResultSearch = [], userPrivate: oldUserPrivate = [] } =
     data || {};
 
@@ -342,7 +344,7 @@ export default function PopupUpdateTours({
             <ImagesCover imageCover={imageCover} {...register("imageCover")} />
           </div>
 
-          {/* Section 3: Lokasi & Map */}
+
           <div className="bg-gray-50/50 p-5 mt-10 rounded-2xl border border-gray-100 space-y-6">
             <div className="flex items-center justify-between">
               <h3 className="text-xs font-bold text-gray-700 uppercase tracking-wider">
