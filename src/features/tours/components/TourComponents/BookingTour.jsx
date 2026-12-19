@@ -9,25 +9,33 @@ import { UseGetMe } from "../../../auth/hooks/useAuth";
 import { formatCurrencyId } from "@/utils/convertCurrency";
 import { toast } from "sonner";
 import CtaUserNeedLogin from "@/components/CtaUserNeedLogin";
-import { useIsMobile } from "@/hooks/use-mobile";
+import { formatDateId } from "@/utils/convertDate";
+import { BadgeSimpleUse } from "@/components/BadgeSimpleUse";
+import { Calendar } from "lucide-react";
+import { SelectOptionsSimpleStateChange } from "@/components/SelectOptionsSimpleStateChange";
 
 export default function BookingTour({ tour, btnDisplay }) {
-  const { maxGroupSize, slot } = tour;
+  const { maxGroupSize, slot, dateOptions, isPrivate } = tour;
+  const [dateIdSelected, setDateIdSelected] = useState();
 
   const { data: User } = UseGetMe();
-
   let mess;
 
   const [isOpen, setIsOpen] = useState(false);
   const [scroll, setIsScrolled] = useState(false);
   const [numUser, setNumUser] = useState(1);
-  const checkMobile = useIsMobile();
-
   const navigate = useNavigate();
   const calc = maxGroupSize - slot;
   if (calc > 0 && calc < maxGroupSize) mess = `${calc} Pengguna Sudah Booking`;
   else if (slot === 0) mess = "Tour Sudah Penuh Di Booking";
   else mess = "Belum Ada Pengguna Lain Yang Booking";
+
+  const valueDate = dateOptions?.map((s) => ({
+    label: `${formatDateId(s.date.from, true)}-${formatDateId(s.date.to, true)}`,
+    value: s._id,
+  }));
+
+  const formatDate = [{ label: "", value: null }, ...valueDate];
 
   function handleBooking() {
     const { isActiveTrip } = User || {};
@@ -42,10 +50,14 @@ export default function BookingTour({ tour, btnDisplay }) {
         "Akun Anda Masih Ada Booking Aktif  / Sedang Berjalan",
       );
 
+    if (!isPrivate && dateIdSelected === undefined)
+      return toast.error("Tanggal Belum Dipilih Silahkan Pilih Tanggal Dulu");
+
     navigate("/ProsessCheckout", {
       state: {
         tour,
         numUser,
+        dateIdSelected,
       },
     });
   }
@@ -83,7 +95,6 @@ export default function BookingTour({ tour, btnDisplay }) {
         </div>
       </div>
 
-      {/* Background Overlay */}
       {isOpen && (
         <div
           className="fixed inset-0 bg-black/20 z-40 backdrop-blur-sm transition-opacity"
@@ -100,7 +111,6 @@ export default function BookingTour({ tour, btnDisplay }) {
         }`}
       >
         <div className="p-8  flex flex-col flex-1">
-          {/* Header */}
           <div className="flex justify-between items-start mb-10">
             <div>
               <h2 className="md:text-2xl text-xl font-bold text-gray-900">
@@ -119,7 +129,6 @@ export default function BookingTour({ tour, btnDisplay }) {
             </button>
           </div>
 
-          {/* Price */}
           <div className="md:mb-20 mb-10  border-b border-gray-100">
             <p className="text-xs text-gray-400 font-medium uppercase tracking-wider mb-2">
               Harga per orang
@@ -130,9 +139,25 @@ export default function BookingTour({ tour, btnDisplay }) {
               </span>
               <span className="text-gray-400 text-xs md:text-sm">/ orang</span>
             </div>
-            <p className="text-sm text-orange-400 mt-2">
+            <p className="text-sm text-orange-400 mt-2 mb-3">
               Sisa {tour?.slot || maxGroupSize} slot tersedia
             </p>
+
+            {valueDate?.length > 0 && valueDate && (
+              <div className="flex items-center gap-2">
+                <BadgeSimpleUse
+                  desc={"Keberangkatan"}
+                  variant={"default"}
+                  icon={<Calendar />}
+                />
+
+                <SelectOptionsSimpleStateChange
+                  value={formatDate}
+                  defaults={null}
+                  setState={setDateIdSelected}
+                />
+              </div>
+            )}
           </div>
 
           <div className="space-y-8 md:flex-1">
@@ -150,7 +175,6 @@ export default function BookingTour({ tour, btnDisplay }) {
             </div>
           </div>
 
-          {/* CTA */}
           <div className="mt-15 md:mt-0">
             {User ? (
               <button

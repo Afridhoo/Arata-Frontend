@@ -1,17 +1,24 @@
 import { FiCalendar, FiUsers } from "react-icons/fi";
 import { formatCurrencyId } from "../../../../utils/convertCurrency";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { formatDateId } from "../../../../utils/convertDate";
 import { EmptySimpleUse } from "@/components/EmptySimpleUse";
-import { LucideArrowUpRight, LucideShoppingCartMinus } from "lucide-react";
+import {
+  LucideArrowUpRight,
+  LucideBadgeInfo,
+  LucideShoppingCartMinus,
+  LucideTags,
+} from "lucide-react";
 
 import { DialogForm2Fields } from "@/components/DialogForm2Fields";
 import { DialogDelete } from "@/components/DialogDelete";
 import { BadgeSimpleUse } from "@/components/BadgeSimpleUse";
+import HoverCardUse from "@/components/HoverCardUse";
 
 const statusStyles = {
   PENDING: "bg-amber-50 text-amber-700 border border-amber-200",
   CONFIRMED: "bg-blue-50 text-blue-700 border border-blue-200",
+  ONGOING: "bg-green-50 text-green-700 border border-green-200",
   FINISHED: "bg-emerald-50 text-emerald-700 border border-emerald-200",
   CANCELLED: "bg-rose-50 text-rose-700 border border-rose-200",
 };
@@ -25,6 +32,7 @@ export default function TabsProps({
   handleDeleteReview,
 }) {
   const getBooking = value?.filter((el) => el.tour !== null);
+  const navigate = useNavigate();
 
   function handleSubmit(value) {
     const { idBooking, message, selectOptions: rating, tourid } = value;
@@ -63,6 +71,14 @@ export default function TabsProps({
   return (
     <div className="flex flex-wrap flex-col gap-6 p-4 md:p-9 max-w-7xl mx-auto">
       {getBooking?.map((el) => {
+        const { privateBooking, dateSelected, tour } = el;
+        const { dateOptions } = tour;
+
+        const getDate =
+          dateOptions &&
+          dateOptions.length > 0 &&
+          dateOptions.find((s) => s._id === dateSelected);
+
         const badgeStyle =
           statusStyles?.[el.status.toUpperCase()] ||
           "bg-gray-50 text-gray-700 border border-gray-200";
@@ -121,6 +137,31 @@ export default function TabsProps({
                   <h3 className="text-lg font-semibold text-gray-900 line-clamp-2 leading-tight text-center sm:text-left mt-1">
                     {el.tour.name}
                   </h3>
+                  <div className="grid grid-cols-1  ">
+                    <BadgeSimpleUse
+                      style={"text-sm"}
+                      variant={"ghost"}
+                      icon={<LucideTags />}
+                      desc={`${privateBooking ? "Booking Private" : "Booking Publik "}`}
+                    />
+                    {!privateBooking && getDate && (
+                      <HoverCardUse
+                        Render={
+                          <div>
+                            <BadgeSimpleUse
+                              style={"text-sm"}
+                              variant={"ghost"}
+                              icon={<LucideBadgeInfo />}
+                              desc={`Tanggal Dipilih ${formatDateId(getDate.date.from, true)}-${formatDateId(getDate.date.to, true)}`}
+                            />
+                          </div>
+                        }
+                        RenderText={
+                          "Tanggal Berangkat Akan Ditentukan Sesuai Pooling"
+                        }
+                      />
+                    )}
+                  </div>
                 </div>
                 <div className="flex flex-wrap  items-center justify-between  w-full max-w-full ">
                   <div className="flex flex-wrap items-center gap-2">
@@ -151,6 +192,16 @@ export default function TabsProps({
                         text={"Batalkan Booking"}
                         textSubmit={"Batalkan Booking"}
                         onSubmit={() => handleCancelBooking(el._id)}
+                      />
+                    )}
+
+                    {el.status === "confirmed" && (
+                      <DialogDelete
+                        title={`Ingin Membatalkan Booking ${el?.tour?.name}?`}
+                        desc={`Booking ${el?.tour?.name} sudah dikonfirmasi, sehingga pembatalan harus diproses oleh admin. Anda akan diarahkan ke halaman Services untuk menghubungi admin.`}
+                        text={"Hubungi Admin untuk Pembatalan"}
+                        textSubmit={"Ke Halaman Services"}
+                        onSubmit={() => navigate("/services")}
                       />
                     )}
                   </div>

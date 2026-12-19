@@ -15,9 +15,6 @@ import {
 export function DatePickerWithRange({ numMonths = 1, setDate, date, _id }) {
   const isValidDate = date?.find((e) => e._id === _id);
 
-
- 
-
   return (
     <Field className="w-60">
       <FieldLabel htmlFor="date-picker-range">Pilih Tanggal</FieldLabel>

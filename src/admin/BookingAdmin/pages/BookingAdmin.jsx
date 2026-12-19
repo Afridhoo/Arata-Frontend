@@ -13,7 +13,6 @@ import { useSearchParams } from "react-router-dom";
 import { GetParamsBooking } from "@/features/tours/components/Params";
 import PaginationSimpel from "@/components/PaginationSimpel";
 import { DownloadExcel } from "@/utils/DownloadExcel";
-import { UseCancelBooking } from "@/features/booking/hooks/useBooking";
 
 export default function BookingAdmin() {
   const [pagination, setPagination] = useState(1);
@@ -25,15 +24,12 @@ export default function BookingAdmin() {
     page: pagination,
     filter: params,
   });
-  const { mutate: CancelBooking, isPending: loadCancel } = UseCancelBooking();
 
   const { mutate: UpdateBooking } = UseUpdateBooking();
   const getStats = GetStatsBooking();
 
   const [valEditForm, setValEditForm] = useState(null);
-  if (isPending || loadCancel) return <NewLoading />;
-
-  
+  if (isPending) return <NewLoading />;
 
   const filterVal = Booking?.map((el) => ({
     id: el._id,
@@ -48,7 +44,7 @@ export default function BookingAdmin() {
     ],
   }));
 
-  const tabs = ["pending", "confirmed", "finished", "cancelled"];
+  const tabs = ["pending", "confirmed", "cancelled"];
 
   function handleEdit(id) {
     const value = Booking.find((el) => el._id === id);
@@ -68,8 +64,7 @@ export default function BookingAdmin() {
   function onSucsess(id, status, tourId) {
     const value = { status, tourId };
 
-    if (status === "cancelled") CancelBooking({ id });
-    else UpdateBooking({ value, idBooking: id });
+    UpdateBooking({ value, idBooking: id });
 
     setValEditForm(null);
   }

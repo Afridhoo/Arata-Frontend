@@ -15,8 +15,9 @@ import NewLoading from "@/components/loading/NewLoading";
 export default function BookingProsess() {
   const location = useLocation();
   const { mutate: insertBooking, isSuccess, isPending } = UseInsertBooking();
-  const { tour, numUser } = location.state;
+  const { tour, numUser, dateIdSelected: dateSelect } = location.state;
   const { price: priceTour, name, _id } = tour;
+
   const [quantity, setQuantity] = useState(numUser);
   const [pay, setPay] = useState(null);
   const navigate = useNavigate();
@@ -28,6 +29,7 @@ export default function BookingProsess() {
     quantity: quantity,
     payment: pay,
     totalPrice: priceTour * quantity,
+    dateSelected: dateSelect,
   };
 
   useEffect(() => {
@@ -49,7 +51,6 @@ export default function BookingProsess() {
   return (
     <div className="bg-gray-50 min-h-screen py-12 px-4 sm:px-6 lg:px-8 font-sans">
       <div className="max-w-4xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100">
-        {/* Header Image & Title */}
         <Header tour={tour} />
 
         <div className="p-8 sm:p-10 space-y-8">
@@ -66,6 +67,7 @@ export default function BookingProsess() {
           <TotalsUsers
             tour={tour}
             setQuantity={setQuantity}
+            dateSelectId={dateSelect}
             totalParticipants={quantity}
           />
 

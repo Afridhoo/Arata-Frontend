@@ -24,6 +24,7 @@ export default function InputUseForm({
           disabled={disabled}
           placeholder={placeholder}
           defaultValue={defaults}
+          type={type}
           accept={type === "file" && "image/*"}
           {...props}
         />

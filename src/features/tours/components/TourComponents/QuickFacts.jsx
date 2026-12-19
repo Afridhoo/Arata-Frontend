@@ -1,16 +1,27 @@
 import { FaCalendarAlt, FaUserAlt, FaClock } from "react-icons/fa";
-import { formatDateId } from "../../../../utils/convertDate";
 import { LucideTags } from "lucide-react";
 
 export default function QuickFacts({ tour }) {
-  const { startLocation, maxGroupSize, slot, duration, categories } = tour;
+  const {
+    startLocation,
+    maxGroupSize,
+    slot,
+    duration,
+    categories,
+    dateOptions,
+  } = tour;
+
   const { date } = startLocation;
   const { categoriesTour } = categories || {};
+
   const facts = [
     {
       icon: <FaCalendarAlt className="text-base text-gray-400" />,
       label: "Tanggal Berangkat",
-      value: date ? formatDateId(date) : "Tanggal Belum Ditentukan",
+      value:
+        dateOptions && dateOptions.length > 0
+          ? `${dateOptions.length} Pilihan Tanggal `
+          : "Tanggal Belum Ditentukan",
     },
     {
       icon: <FaClock className="text-base text-gray-400" />,

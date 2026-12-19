@@ -21,6 +21,8 @@ import { isPrivateVal, labelisActiveTripTour, valueIsSoldOut } from "./options";
 import { UseSearchUser } from "@/admin/AddNewGuide/UseAddNewGuide";
 import DisplayListUserAccToBookingTour from "./PopUpComponentes/DisplayListUserAccToBookingTour";
 import { SelectOptionsSimpleStateChange } from "@/components/SelectOptionsSimpleStateChange";
+import DateOptions from "./PopUpComponentes/DateOptions";
+import { DataAccordion } from "@/components/DataAccordion";
 export default function PopupUpdateTours({
   value,
   onSucsess,
@@ -45,6 +47,7 @@ export default function PopupUpdateTours({
     isPrivate,
     isActiveTripTour,
     userPrivateId = [],
+    dateOptions = [],
   } = value;
 
   const [searchValue, setSearchValue] = useState("");
@@ -52,10 +55,8 @@ export default function PopupUpdateTours({
     filter: {
       searchValue,
       _idArr: userPrivateId,
-    
     },
   });
- 
 
   const { resultSearch: ResultSearch = [], userPrivate: oldUserPrivate = [] } =
     data || {};
@@ -64,8 +65,17 @@ export default function PopupUpdateTours({
     (s) => !userPrivateId?.includes(s._id),
   );
 
-  const [isPrivateTour, setIsPrivateTour] = useState(isPrivate);
+  const formatOldDateOptions =
+    dateOptions.length > 0 &&
+    dateOptions?.map((s, i) => ({
+      ...s,
+      _idValid: s._id,
+      _id: i,
+    }));
+
+  const [isPrivateTour, setIsPrivateTour] = useState(!!isPrivate);
   const [userPrivate, setUserPrivate] = useState(userPrivateId || []);
+  const [date, setDate] = useState(formatOldDateOptions || []);
 
   const [startCategories, setStartCategories] = useState(oldCategories);
   const [categoriesLocation, setCategoriesLocation] = useState([]);
@@ -176,9 +186,20 @@ export default function PopupUpdateTours({
       return renderToastErr("Hotel");
 
     formData.append("isPrivate", isPrivateTour);
-    formData.append("userPrivateId", JSON.stringify(userPrivate));
-    
-    
+
+    if (isPrivateTour)
+      formData.append("userPrivateId", JSON.stringify(userPrivate));
+
+    if (date.length > 0 && !isPrivateTour) {
+      const formatDate = date?.map((s) => ({
+        _id: s._idValid,
+        date: { from: s.date.from, to: s.date.to },
+      }));
+
+     
+
+      formData.append("dateOptions", JSON.stringify(formatDate));
+    }
 
     onSucsess(formData, _id);
   }
@@ -314,7 +335,7 @@ export default function PopupUpdateTours({
                 {...register("maxGroupSize")}
               />
 
-              <div className="flex items-center   w-full justify-between ">
+              <div className="flex items-center flex-wrap  w-full gap-2 justify-between ">
                 <Description
                   title={"Ringkasan Singkat"}
                   {...register("summary")}
@@ -333,6 +354,15 @@ export default function PopupUpdateTours({
                 )}
               </div>
             </div>
+            {!isPrivateTour && (
+              <div>
+                <DateOptions
+                  date={date}
+                  setDate={setDate}
+                  oldDate={dateOptions}
+                />
+              </div>
+            )}
           </div>
 
           <div className="bg-gray-50/50 p-5 mt-10 rounded-2xl border border-gray-100 space-y-5">
@@ -343,7 +373,6 @@ export default function PopupUpdateTours({
 
             <ImagesCover imageCover={imageCover} {...register("imageCover")} />
           </div>
-
 
           <div className="bg-gray-50/50 p-5 mt-10 rounded-2xl border border-gray-100 space-y-6">
             <div className="flex items-center justify-between">

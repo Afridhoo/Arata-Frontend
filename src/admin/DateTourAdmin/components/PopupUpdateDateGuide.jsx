@@ -45,6 +45,7 @@ export default function PopupUpdateDateGuide({
   const getOldTime = concatVal?.map((s) => s.time)?.filter((s) => s);
 
   const [date, setDate] = useState(getOldDate);
+    
   const [time, setTime] = useState(getOldTime);
   const [timeStartLoc, setTimeStart] = useState(startLocation?.time || []);
 

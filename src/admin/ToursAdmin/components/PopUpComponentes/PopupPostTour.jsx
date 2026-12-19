@@ -20,8 +20,9 @@ import { LucideMapPin } from "lucide-react";
 import { SelectOptionsSimpleStateChange } from "@/components/SelectOptionsSimpleStateChange";
 import { UseSearchUser } from "@/admin/AddNewGuide/UseAddNewGuide";
 import DisplayListUserAccToBookingTour from "./DisplayListUserAccToBookingTour";
-import { isPrivateVal, labelisActiveTripTour } from "../options";
-import { SelectOptionsSimple } from "@/components/SelectOptionsSimple";
+import { isPrivateVal } from "../options";
+
+import DateOptions from "./DateOptions";
 
 export default function PopupPostTour({ onCancel, onSucsess, categories }) {
   const [searchValue, setSearchValue] = useState("");
@@ -39,7 +40,7 @@ export default function PopupPostTour({ onCancel, onSucsess, categories }) {
   const [categoriesLocations, setCategoriesLocations] = useState([]);
   const [isPrivateTour, setIsPrivateTour] = useState(false);
   const [userPrivate, setUserPrivate] = useState([]);
-
+  const [date, setDate] = useState([]);
   const getValueLocation = (val, type) =>
     val?.filter((el) => el.typeLocation === type);
   const getListLocations = formatResultSearch(saveLocation);
@@ -150,6 +151,19 @@ export default function PopupPostTour({ onCancel, onSucsess, categories }) {
     if (isPrivateTour)
       formData.append("userPrivateId", JSON.stringify(userPrivate));
 
+    if (!isPrivateTour && date.length === 0)
+      return toast.error("Opsi Tanggal Keberangkatan Belum Ditentukan", {
+        description: "Tanggal Wajib Diisi Agar User Bisa Memilih Tanggal",
+      });
+
+    if (date.length > 0 && !isPrivateTour) {
+      const formatDate = date?.map((s) => ({
+        date: { from: s.date.from, to: s.date.to },
+      }));
+
+      formData.append("dateOptions", JSON.stringify(formatDate));
+    }
+
     onSucsess(formData);
   }
 
@@ -220,19 +234,6 @@ export default function PopupPostTour({ onCancel, onSucsess, categories }) {
                     setState={handleSetPrivate}
                   />
                 </div>
-                <div className="flex items-center gap-2">
-                  <BadgeSimpleUse
-                    desc={"Tour Berjalan"}
-                    variant={"default"}
-                    icon={<LucideMapPin />}
-                  />
-
-                  <SelectOptionsSimple
-                    value={labelisActiveTripTour}
-                    defaults={false}
-                    {...register("isActiveTripTour")}
-                  />
-                </div>
               </div>
 
               <div className=" flex items-center mt-10 gap-5 mb-5 flex-wrap">
@@ -269,7 +270,7 @@ export default function PopupPostTour({ onCancel, onSucsess, categories }) {
                   type="number"
                   {...register("price")}
                 />
-                <div className="flex items-center   w-full justify-between ">
+                <div className="flex items-center  flex-wrap gap-2 w-full justify-between ">
                   <Description
                     title={"Ringkasan Singkat"}
                     {...register("summary")}
@@ -286,6 +287,12 @@ export default function PopupPostTour({ onCancel, onSucsess, categories }) {
                   )}
                 </div>
               </div>
+
+              {!isPrivateTour && (
+                <div>
+                  <DateOptions date={date} setDate={setDate} />
+                </div>
+              )}
             </div>
 
             <div className="bg-gray-50/50 p-5 mt-10 rounded-2xl border border-gray-100 space-y-5">

@@ -1,6 +1,6 @@
 import { useParams } from "react-router-dom";
 import { UseGetOneTourById } from "../hooks/useTours";
-import {  useState } from "react";
+import { useState } from "react";
 import Header from "../../../components/Header";
 import QuickFacts from "../components/TourComponents/QuickFacts";
 import AboutTour from "../components/TourComponents/AboutTour";
@@ -99,7 +99,7 @@ export default function Tour() {
             </>
           )}
 
-          {/* 6. Itinerary / Map */}
+       
           <MapLocationTour
             tour={tour}
             setIsFullMap={setIsFullMap}
