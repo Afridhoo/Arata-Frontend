@@ -10,18 +10,21 @@ export default function InputUseForm({
   Icon,
   placeholder,
   type,
-
+  className,
   disabled,
+  classNameIpt,
+  noActivefooterLabel,
   defaults = null,
   ...props
 }) {
   return (
-    <Field className="md:max-w-sm">
+    <Field className={`${className ? className : "md:max-w-sm"}`}>
       <FieldLabel htmlFor="inline-start-input">{label}</FieldLabel>
 
-      <InputGroup>
+      <InputGroup          className={classNameIpt}>
         <InputGroupInput
           disabled={disabled}
+ 
           placeholder={placeholder}
           defaultValue={defaults}
           type={type}
@@ -31,9 +34,11 @@ export default function InputUseForm({
         <InputGroupAddon>
           <Icon />
         </InputGroupAddon>
-        <InputGroupAddon className={"hidden md:block"} align="inline-end">
-          {label}
-        </InputGroupAddon>
+        {!noActivefooterLabel && (
+          <InputGroupAddon className={"hidden md:block"} align="inline-end">
+            {label}
+          </InputGroupAddon>
+        )}
       </InputGroup>
     </Field>
   );

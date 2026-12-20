@@ -7,6 +7,7 @@ import {
   LucideNavigation,
   LucideUser2,
   LucideUserCog2,
+  MapPinHouseIcon,
 } from "lucide-react";
 import { useAuth } from "@/utils/AuthContext";
 
@@ -24,6 +25,11 @@ export default function Sidebars() {
         url: "/AccountMe/UpdateAccount",
         icon: <LucideUserCog2 />,
         title: "Update Akun",
+      },
+      {
+        url: "/AccountMe/Address",
+        icon: <MapPinHouseIcon />,
+        title: "Alamat",
       },
     ],
   };

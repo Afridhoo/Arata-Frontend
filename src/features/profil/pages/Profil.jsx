@@ -1,4 +1,3 @@
-
 import {
   FiUser,
   FiMail,
@@ -35,11 +34,10 @@ export default function Profil() {
     User || {};
   const { booking, review, guideReview, getGuideHandle } = StatsUser || {};
 
-  const joinDate = createAt ? formatDateId(createAt , true) : "—";
+  const joinDate = createAt ? formatDateId(createAt, true) : "—";
 
   return (
     <div className="mx-auto max-w-5xl space-y-6 p-4 sm:p-6 lg:p-8">
-      {/* Header Profile Hero Card */}
       <header className=" md:w-full w-40  m-auto mb-5 relative overflow-hidden rounded-3xl bg-white p-6  border border-[#e5e5e7] shadow-xs">
         <div className=" flex flex-col sm:flex-row items-center sm:items-start gap-6">
           <div className="shrink-0 p-1 rounded-full bg-[#f5f5f7] border border-gray-200/80">
@@ -57,7 +55,6 @@ export default function Profil() {
                 </h1>
               </div>
 
-              {/* Role & Status Badges */}
               <div className=" hidden md:flex flex-wrap items-center justify-center sm:justify-end gap-2">
                 <BadgeSimpleUse
                   desc={role ? role.toUpperCase() : "—"}
@@ -102,7 +99,6 @@ export default function Profil() {
 
       {/* Main Details Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-       
         <div className="bg-white rounded-3xl p-6 sm:p-7 border border-[#e5e5e7] shadow-xs">
           <div className="flex items-center gap-3.5 pb-4 mb-5 border-b border-gray-200/80">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#f5f5f7] text-[#1d1d1f]">

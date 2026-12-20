@@ -13,7 +13,6 @@ import MapLocationTour from "@/components/Maps/MapLocationTour";
 import NewLoading from "@/components/loading/NewLoading";
 import { EmptySimpleUse } from "@/components/EmptySimpleUse";
 import { LucideCircleSlashed } from "lucide-react";
-import { AccordionListTourLocations } from "@/components/AccordionListTourLocations";
 import Tesimonial from "@/components/HomeComponents/Tesimonial";
 import { useIsMobile } from "@/hooks/use-mobile";
 
@@ -62,9 +61,9 @@ export default function Tour() {
     );
 
   const { destination, hotel } = locations || {};
-  const { date, description } = startLocation || {};
+  const {  description } = startLocation || {};
 
-  const concatVal = [...destination, ...hotel];
+
   const getImg = (val) => val.map((el) => el.image);
 
   return (
@@ -107,7 +106,7 @@ export default function Tour() {
             noRenderLine={true}
           />
 
-          {date && <AccordionListTourLocations locations={concatVal} />}
+
 
           {Review && Review?.length > 0 && <Tesimonial TESTIMONIALS={Review} />}
 

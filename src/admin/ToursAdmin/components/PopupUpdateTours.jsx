@@ -196,10 +196,9 @@ export default function PopupUpdateTours({
         date: { from: s.date.from, to: s.date.to },
       }));
 
-     
-
       formData.append("dateOptions", JSON.stringify(formatDate));
     }
+    
 
     onSucsess(formData, _id);
   }

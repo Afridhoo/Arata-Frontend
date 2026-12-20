@@ -34,8 +34,10 @@ export function UseGetUpdateTour() {
       query.invalidateQueries({ queryKey: ["ToursActive"] });
     },
 
-    onError: () => {
-      toast.error("Gagal Mengupdate Tour");
+    onError: (err) => {
+      toast.error("Gagal Mengupdate Tour" , {
+        description : err?.response?.data?.message
+      });
     },
   });
 }

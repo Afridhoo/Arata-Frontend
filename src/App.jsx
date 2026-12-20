@@ -45,6 +45,7 @@ import JoinPage from "./join/Joins/JoinPage";
 import HistoriesJoin from "./join/Histories/HistoriesJoin";
 import AccpetUserJoined from "./features/accpetUserJoined/AccpetUserJoined";
 import TourPrivate from "./features/tours/pages/TourPrivate";
+import Address from "./features/profil/pages/Address";
 
 const router = createBrowserRouter([
   {
@@ -80,6 +81,7 @@ const router = createBrowserRouter([
     children: [
       { index: true, Component: Profil },
       { path: "UpdateAccount", Component: UpdateAccount },
+      { path: "Address", Component: Address },
     ],
   },
   {

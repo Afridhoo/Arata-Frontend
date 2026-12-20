@@ -8,7 +8,9 @@ export default function FormLayout({
   IconHidden,
   password = false,
   title,
-  desc
+  desc,
+
+
 }) {
   return (
     <div className="mb-6 max-h-[550px]   overflow-hidden rounded-2xl border border-neutral-200 bg-white">
@@ -17,8 +19,12 @@ export default function FormLayout({
           <Icon className="text-base" />
         </span>
         <div>
-          <h2 className="text-sm font-bold text-neutral-900">{title || "Informasi Akun"}</h2>
-          <p className="text-xs text-neutral-400">{desc || "Nama dan email akun Anda"}</p>
+          <h2 className="text-sm font-bold text-neutral-900">
+            {title || "Informasi Akun"}
+          </h2>
+          <p className="text-xs text-neutral-400">
+            {desc || "Nama dan email akun Anda"}
+          </p>
         </div>
 
         {password && (
@@ -31,7 +37,7 @@ export default function FormLayout({
         )}
       </div>
 
-      <Form User={User} onSubmit={onSubmit} hiddenPassword={hiddenPassword} />
+      <Form User={User} onSubmit={onSubmit} hiddenPassword={hiddenPassword}  />
     </div>
   );
 }

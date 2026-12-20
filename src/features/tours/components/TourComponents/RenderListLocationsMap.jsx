@@ -8,6 +8,7 @@ export default function RenderListLocationsMap({
   setLocationActive,
   isActiveTripTour,
   isFinishTour = false,
+  dateStart,
 }) {
   return (
     <div className="flex flex-col gap-3">
@@ -46,7 +47,7 @@ export default function RenderListLocationsMap({
                 {el.address && (
                   <p className="text-xs text-gray-400 mt-1">{el.address}</p>
                 )}
-                {el.date && (
+                {el.date && dateStart && (
                   <div className="mt-2 mb-2">
                     <BadgeSimpleUse
                       desc={`${formatDateId(el?.date?.from, true)} - ${formatDateId(el?.date?.to, true)}`}

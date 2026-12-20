@@ -5,6 +5,7 @@ import destinationIcon from "../../../../assets/svg/MapsSvg/destination.svg";
 import destinationActiveIcon from "../../../../assets/svg/MapsSvg/destinationActive.svg";
 import hotelIcon from "../../../../assets/svg/MapsSvg/hotels.svg";
 import hotelActiveIcon from "../../../../assets/svg/MapsSvg/hotelsActive.svg";
+import home from "../../../../assets/svg/MapsSvg/home.svg";
 import startLocation from "../../../../assets/svg/MapsSvg/startLocation.svg";
 import bus from "../../../../assets/svg/MapsSvg/bus.png";
 import yellowBus from "../../../../assets/svg/MapsSvg/yellowBus.png";
@@ -31,6 +32,10 @@ export function FitBounds({ locations }) {
 export const IconDestination = L.icon({
   iconUrl: destinationIcon,
   iconSize: [60, 60],
+});
+export const IconHome = L.icon({
+  iconUrl: home,
+  iconSize: [30, 30],
 });
 
 export const IconDestinationActive = L.icon({
@@ -77,11 +82,11 @@ export const IconHotelsActive = L.icon({
   iconSize: [60, 60],
 });
 
-export function MapView({ coordinates }) {
+export function MapView({ coordinates ,viewRender}) {
   const map = useMap();
 
   if (!coordinates) return;
-  map.flyTo([coordinates?.[1], coordinates?.[0]], 16, {
+  map.flyTo([coordinates?.[1], coordinates?.[0]], viewRender || 16, {
     duration: 0.4,
     easeLinearity: 0.5,
   });
@@ -95,6 +100,7 @@ export function MarkerCords({
   icon,
   ref,
   isActiveTripTour,
+  dateStart,
 }) {
   return value.map((el, idx) => {
     return (
@@ -113,14 +119,18 @@ export function MarkerCords({
         }}
       >
         <Popup>
-          {<PopUpDisplay value={el} isActiveTripTour={isActiveTripTour} />}
+          <PopUpDisplay
+            value={el}
+            isActiveTripTour={isActiveTripTour}
+            dateStart={dateStart}
+          />
         </Popup>
       </Marker>
     );
   });
 }
 
-export function PopUpDisplay({ value, isActiveTripTour }) {
+export function PopUpDisplay({ value, isActiveTripTour, dateStart }) {
   const { date, image, status, description, categories, address, guideReady } =
     value;
 
@@ -136,7 +146,7 @@ export function PopUpDisplay({ value, isActiveTripTour }) {
         <h3 className="font-semibold text-gray-800 text-sm leading-tight">
           {description || ""}
         </h3>
-        {date && (
+        {date && dateStart && (
           <BadgeSimpleUse
             desc={`${formatDateId(from, true)} - ${formatDateId(to, true)}`}
             variant={"outline"}

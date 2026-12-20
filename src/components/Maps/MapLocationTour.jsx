@@ -35,7 +35,8 @@ export default function MapLocationTour({
   const { mutate: InsertLatlng, data: LineRoad } = UseGetLineRoad();
   const { startLocation, locations, isActiveTripTour, dateFinished } = tour;
 
-  const { coordinates } = startLocation;
+  const { coordinates, date: dateStart } = startLocation;
+
   const refLocations = useRef({});
   const [location, setLocationActive] = useState(null);
   const [coorLineBus, setCoordLineBus] = useState(null);
@@ -203,12 +204,14 @@ export default function MapLocationTour({
               handleCLickMaps={handleClickMaps}
               ref={refLocations}
               icon={IconDestination}
+              dateStart={dateStart}
               isActiveTripTour={isActiveTripTour}
             />
             <MarkerCords
               value={formatMarkerCoords(hotel)}
               handleCLickMaps={handleClickMaps}
               ref={refLocations}
+              dateStart={dateStart}
               icon={IconHotel}
               isActiveTripTour={isActiveTripTour}
             />
@@ -222,10 +225,12 @@ export default function MapLocationTour({
             value={destination}
             setLocationActive={handleClickMaps}
             isActiveTripTour={isActiveTripTour}
+            dateStart={dateStart}
           />
           <RenderListLocationsMap
             title={"Penginapan"}
             value={hotel}
+            dateStart={dateStart}
             isFinishTour={dateFinished}
             setLocationActive={handleClickMaps}
             isActiveTripTour={isActiveTripTour}
