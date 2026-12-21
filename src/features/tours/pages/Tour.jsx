@@ -61,8 +61,7 @@ export default function Tour() {
     );
 
   const { destination, hotel } = locations || {};
-  const {  description } = startLocation || {};
-
+  const { description } = startLocation || {};
 
   const getImg = (val) => val.map((el) => el.image);
 
@@ -80,7 +79,6 @@ export default function Tour() {
 
         <main className="max-w-5xl mx-auto px-6 ">
           <QuickFacts tour={tour} />
-
           <AboutTour tour={tour} />
 
           {checkMobile ? (
@@ -98,15 +96,12 @@ export default function Tour() {
             </>
           )}
 
-       
           <MapLocationTour
             tour={tour}
             setIsFullMap={setIsFullMap}
             isFullMap={isFullMap}
             noRenderLine={true}
           />
-
-
 
           {Review && Review?.length > 0 && <Tesimonial TESTIMONIALS={Review} />}
 

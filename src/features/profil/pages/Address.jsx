@@ -43,6 +43,12 @@ export default function Address() {
 
   if (isPending || LoadDelete || LoadGet) return <NewLoading />;
 
+  function resetForm() {
+    setCordsMapClick({ lat: "", lng: "" });
+    setSearchDebaunce("");
+    setSearch("");
+  }
+
   function handleSubmit(val) {
     const getEmpty = Object.values(val);
 
@@ -74,10 +80,10 @@ export default function Address() {
       _id,
     };
 
-    
-
-    setIsOpenForm(false);
     mutate({ data: formatPost });
+    
+    setIsOpenForm(false);
+    resetForm();
   }
 
   const formatListLocation = data && Normalize(data);
@@ -85,14 +91,13 @@ export default function Address() {
 
   function handleEdit(val) {
     setIsOpenForm({ ...val, postcode: val.postCode });
-    setCordsMapClick({ lat: "", lng: "" });
-    setSearchDebaunce("");
-    setSearch("");
+    resetForm();
   }
 
   function handleDeleteAddress(id) {
     DeleteAddress({ id });
     setIsOpenForm(false);
+    resetForm();
   }
 
   return (

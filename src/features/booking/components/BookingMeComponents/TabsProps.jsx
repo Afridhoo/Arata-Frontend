@@ -6,14 +6,18 @@ import { EmptySimpleUse } from "@/components/EmptySimpleUse";
 import {
   LucideArrowUpRight,
   LucideBadgeInfo,
+  LucideMapPinHouse,
   LucideShoppingCartMinus,
   LucideTags,
+  MapPinHouse,
 } from "lucide-react";
 
 import { DialogForm2Fields } from "@/components/DialogForm2Fields";
 import { DialogDelete } from "@/components/DialogDelete";
 import { BadgeSimpleUse } from "@/components/BadgeSimpleUse";
 import HoverCardUse from "@/components/HoverCardUse";
+import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
 
 const statusStyles = {
   PENDING: "bg-amber-50 text-amber-700 border border-amber-200",
@@ -71,8 +75,10 @@ export default function TabsProps({
   return (
     <div className="flex flex-wrap flex-col gap-6 p-4 md:p-9 max-w-7xl mx-auto">
       {getBooking?.map((el) => {
-        const { privateBooking, dateSelected, tour } = el;
+        const { privateBooking, dateSelected, tour, addressSelected } = el;
         const { dateOptions } = tour;
+        const { county, descriptionLocation, district, postCode } =
+          addressSelected || {};
 
         const getDate =
           dateOptions &&
@@ -133,6 +139,18 @@ export default function TabsProps({
                       <FiCalendar className="text-gray-400" />
                       <span>{formatDateId(el.bookingDate)}</span>
                     </div>
+
+                    <Separator orientation="vertical" />
+                    <div>
+                      {addressSelected && (
+                        <BadgeSimpleUse
+                          icon={<MapPinHouse />}
+                          style={"text-sm"}
+                          variant={"ghost"}
+                          desc={`${county},${district}`}
+                        />
+                      )}
+                    </div>
                   </div>
                   <h3 className="text-lg font-semibold text-gray-900 line-clamp-2 leading-tight text-center sm:text-left mt-1">
                     {el.tour.name}
@@ -184,6 +202,7 @@ export default function TabsProps({
                       />
                     )}
                   </div>
+
                   <div>
                     {el.status === "pending" && (
                       <DialogDelete

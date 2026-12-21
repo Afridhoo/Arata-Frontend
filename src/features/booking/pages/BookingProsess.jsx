@@ -11,14 +11,21 @@ import TotalsUsers from "../components/BookingProsessComponents/TotalsUsers";
 import PaymentOptions from "../components/BookingProsessComponents/PaymentOptions";
 import ChcekoutHandle from "../components/BookingProsessComponents/ChcekoutHandle";
 import NewLoading from "@/components/loading/NewLoading";
+import { UseGetAddressMe } from "@/features/profil/hooks/UseAddressUser";
+import { Separator } from "@/components/ui/separator";
+import ListAddres from "../components/BookingProsessComponents/ListAddres";
+import { toast } from "sonner";
 
 export default function BookingProsess() {
   const location = useLocation();
   const { mutate: insertBooking, isSuccess, isPending } = UseInsertBooking();
+  const { data: AddressMe, isPending: LoadGet } = UseGetAddressMe();
+
   const { tour, numUser, dateIdSelected: dateSelect } = location.state;
   const { price: priceTour, name, _id } = tour;
 
   const [quantity, setQuantity] = useState(numUser);
+  const [locationSelected, setLocationSelected] = useState("");
   const [pay, setPay] = useState(null);
   const navigate = useNavigate();
 
@@ -28,7 +35,7 @@ export default function BookingProsess() {
   const value = {
     quantity: quantity,
     payment: pay,
-    totalPrice: priceTour * quantity,
+    locationSelected,
     dateSelected: dateSelect,
   };
 
@@ -45,6 +52,12 @@ export default function BookingProsess() {
   if (isPending) return <NewLoading />;
 
   function handleCheckout() {
+    if (!locationSelected)
+      return toast.error("Wajib Memilih Lokasi", {
+        description:
+          "Lokasi Berguna Agar Mempermudah Pemandu / Tour Guide Menemukan Lokasi Anda",
+      });
+
     insertBooking({ value, tourId: _id });
   }
 
@@ -54,24 +67,24 @@ export default function BookingProsess() {
         <Header tour={tour} />
 
         <div className="p-8 sm:p-10 space-y-8">
-          {/* Summary & Rating */}
           <Rating tour={tour} />
+          <Separator />
 
-          <hr className="border-gray-200" />
-
-          {/* Quick Facts Grid */}
           <QuickFacts tour={tour} />
-          <hr className="border-gray-200" />
+          <Separator />
 
-          {/*Inputs section */}
+          <ListAddres
+            address={AddressMe}
+            setLocationSelected={setLocationSelected}
+          />
+          <Separator />
+
           <TotalsUsers
             tour={tour}
             setQuantity={setQuantity}
             dateSelectId={dateSelect}
             totalParticipants={quantity}
           />
-
-          {/* Pricing & Payment Options */}
           <PaymentOptions
             price={priceTour}
             totalPrice={totalPrice}
@@ -79,8 +92,6 @@ export default function BookingProsess() {
             payment={payment}
             pay={pay}
           />
-
-          {/* Checkout Button */}
           <ChcekoutHandle handleCheckout={handleCheckout} pay={pay} />
         </div>
       </div>

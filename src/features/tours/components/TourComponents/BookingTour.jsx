@@ -14,17 +14,20 @@ import { BadgeSimpleUse } from "@/components/BadgeSimpleUse";
 import { Calendar } from "lucide-react";
 import { SelectOptionsSimpleStateChange } from "@/components/SelectOptionsSimpleStateChange";
 
+
 export default function BookingTour({ tour, btnDisplay }) {
   const { maxGroupSize, slot, dateOptions, isPrivate } = tour;
   const [dateIdSelected, setDateIdSelected] = useState();
 
   const { data: User } = UseGetMe();
+
   let mess;
 
   const [isOpen, setIsOpen] = useState(false);
   const [scroll, setIsScrolled] = useState(false);
   const [numUser, setNumUser] = useState(1);
   const navigate = useNavigate();
+
   const calc = maxGroupSize - slot;
   if (calc > 0 && calc < maxGroupSize) mess = `${calc} Pengguna Sudah Booking`;
   else if (slot === 0) mess = "Tour Sudah Penuh Di Booking";
@@ -143,21 +146,23 @@ export default function BookingTour({ tour, btnDisplay }) {
               Sisa {tour?.slot || maxGroupSize} slot tersedia
             </p>
 
-            {valueDate?.length > 0 && valueDate && (
-              <div className="flex items-center gap-2">
-                <BadgeSimpleUse
-                  desc={"Keberangkatan"}
-                  variant={"default"}
-                  icon={<Calendar />}
-                />
+            <div>
+              {valueDate?.length > 0 && valueDate && (
+                <div className="flex items-center gap-2">
+                  <BadgeSimpleUse
+                    desc={"Keberangkatan"}
+                    variant={"default"}
+                    icon={<Calendar />}
+                  />
 
-                <SelectOptionsSimpleStateChange
-                  value={formatDate}
-                  defaults={null}
-                  setState={setDateIdSelected}
-                />
-              </div>
-            )}
+                  <SelectOptionsSimpleStateChange
+                    value={formatDate}
+                    defaults={null}
+                    setState={setDateIdSelected}
+                  />
+                </div>
+              )}
+            </div>
           </div>
 
           <div className="space-y-8 md:flex-1">
