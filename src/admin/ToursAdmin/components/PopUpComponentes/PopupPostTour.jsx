@@ -12,7 +12,9 @@ import TriggerMap from "./TriggerMap";
 import { formatResultSearch } from "../../../utils/FormatMapView";
 import { toast } from "sonner";
 import { SelectOptionsCombo } from "@/components/SelectOptionsCombo";
-import NormalizeCategories from "@/utils/NormalizeCategories";
+import NormalizeCategories, {
+  NormalizeBranch,
+} from "@/utils/NormalizeCategories";
 import ImagesCover from "./ImagesCover";
 import { BadgeSimpleUse } from "@/components/BadgeSimpleUse";
 import { LucideMapPin } from "lucide-react";
@@ -24,7 +26,12 @@ import { isPrivateVal } from "../options";
 
 import DateOptions from "./DateOptions";
 
-export default function PopupPostTour({ onCancel, onSucsess, categories }) {
+export default function PopupPostTour({
+  onCancel,
+  onSucsess,
+  categories,
+  branch,
+}) {
   const [searchValue, setSearchValue] = useState("");
   const { data = [], isPending } = UseSearchUser({
     filter: { searchValue },
@@ -36,6 +43,7 @@ export default function PopupPostTour({ onCancel, onSucsess, categories }) {
   const [mapIsActive, setMapIsActive] = useState(null);
   const [startLocations, setStartLocations] = useState(null);
 
+  const [selectBranch, setSelectBranch] = useState({});
   const [startLocCategories, setStartCategories] = useState([]);
   const [categoriesLocations, setCategoriesLocations] = useState([]);
   const [isPrivateTour, setIsPrivateTour] = useState(false);
@@ -51,7 +59,9 @@ export default function PopupPostTour({ onCancel, onSucsess, categories }) {
     const cheking = val.filter((el) => el[0]).length;
     return cheking === req && true;
   };
+
   const GetIsValidCategories = NormalizeCategories({ categories });
+  const formatBranch = NormalizeBranch({ branch });
 
   function getValue(value) {
     const checkValue = chekingUseForm(value);
@@ -61,6 +71,12 @@ export default function PopupPostTour({ onCancel, onSucsess, categories }) {
       return toast.error("Tour Private ,Silahkan Pilih Setidaknya Satu User", {
         description:
           "Mencentang User Berguna Agar User Tersebut Bisa Mengakses Tour",
+      });
+
+    if (!selectBranch?.value?._id)
+      return toast.error("Wajib Memilih Tour Ini Di Cabang Mana", {
+        description:
+          "Ini Berguna Agar Admin Bisa Menentukan Rute Penjemputan User",
       });
 
     if (!chekingLength(location("hotel"), location("destination")))
@@ -147,6 +163,7 @@ export default function PopupPostTour({ onCancel, onSucsess, categories }) {
     formData.append("isPrivate", isPrivateTour);
     formData.append("categories", getIsValidId);
     formData.append("imageCover", imageCover?.[0]);
+    formData.append("branch", selectBranch.value._id);
 
     if (isPrivateTour)
       formData.append("userPrivateId", JSON.stringify(userPrivate));
@@ -232,6 +249,14 @@ export default function PopupPostTour({ onCancel, onSucsess, categories }) {
                     value={isPrivateVal}
                     defaults={false}
                     setState={handleSetPrivate}
+                  />
+                </div>
+
+                <div>
+                  <SelectOptionsCombo
+                    value={formatBranch}
+                    placeholder={"Pilih Cabang"}
+                    onChange={setSelectBranch}
                   />
                 </div>
               </div>

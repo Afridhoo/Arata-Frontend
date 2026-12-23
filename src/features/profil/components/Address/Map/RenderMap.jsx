@@ -29,6 +29,8 @@ export default function RenderMap({
   function handleClickList(val) {
     const { lat, lon, place_id } = val;
     setPosition([lon, lat]);
+
+    setCordsMapClick({ lat, lng: lon });
     const getRefActive = refLocations.current[place_id];
     if (getRefActive) getRefActive.openPopup();
   }
@@ -119,17 +121,13 @@ export default function RenderMap({
             <TileLayer url="https://mt1.google.com/vt/lyrs=r&x={x}&y={y}&z={z}" />
 
             {position.length > 0 && (
-              <Marker position={[position[1], position[0]]} icon={IconHome}>
-                <Popup>Pastikan Lokasi Yang Dipilih Benar</Popup>
-              </Marker>
-            )}
-
-            {position.length > 0 && (
-              <MapView coordinates={position} viewRender={18} />
-            )}
-
-            {position.length > 0 && (
-              <ClickHandler setPosition={handleMapsClick} />
+              <>
+                <Marker position={[position[1], position[0]]} icon={IconHome}>
+                  <Popup>Pastikan Lokasi Yang Dipilih Benar</Popup>
+                </Marker>
+                <MapView coordinates={position} viewRender={18} />
+                <ClickHandler setPosition={handleMapsClick} />
+              </>
             )}
 
             {hasResults && (

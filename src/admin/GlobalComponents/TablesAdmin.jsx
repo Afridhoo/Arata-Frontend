@@ -25,6 +25,7 @@ export default function TablesAdmin({
   handleDownloadExcel,
   tabs,
   setIsActiveTabs,
+  children,
 }) {
   const { pathname } = useLocation();
 
@@ -35,12 +36,15 @@ export default function TablesAdmin({
       <SectionCards value={stats} />
 
       <div className="flex flex-wrap gap-5 justify-between border-b border-gray-300 pb-3">
-        {handleDownloadExcel && (
-          <Button onClick={handleDownloadExcel} variant="outline">
-            Download Excel <LucideFileDown />
-          </Button>
-        )}
+        <div className="flex items-center gap-4">
+          {handleDownloadExcel && (
+            <Button onClick={handleDownloadExcel} variant="outline">
+              Download Excel <LucideFileDown />
+            </Button>
+          )}
 
+          <div>{children && children}</div>
+        </div>
         {tabs && <TabsWithIcon tabs={tabs} onClickTabs={setIsActiveTabs} />}
 
         <div className=" gap-2 flex-wrap flex items-center">

@@ -16,18 +16,21 @@ import { SelectOptionsSimple } from "@/components/SelectOptionsSimple";
 import { BadgeSimpleUse } from "@/components/BadgeSimpleUse";
 import { LucideMapPin, LucideMapPinCheck } from "lucide-react";
 import { SelectOptionsCombo } from "@/components/SelectOptionsCombo";
-import NormalizeCategories from "@/utils/NormalizeCategories";
+import NormalizeCategories, {
+  NormalizeBranch,
+} from "@/utils/NormalizeCategories";
 import { isPrivateVal, labelisActiveTripTour, valueIsSoldOut } from "./options";
 import { UseSearchUser } from "@/admin/AddNewGuide/UseAddNewGuide";
 import DisplayListUserAccToBookingTour from "./PopUpComponentes/DisplayListUserAccToBookingTour";
 import { SelectOptionsSimpleStateChange } from "@/components/SelectOptionsSimpleStateChange";
 import DateOptions from "./PopUpComponentes/DateOptions";
-import { DataAccordion } from "@/components/DataAccordion";
+
 export default function PopupUpdateTours({
   value,
   onSucsess,
   onCancel,
   categories,
+  branch,
 }) {
   const { register, handleSubmit, setValue } = useForm();
 
@@ -48,7 +51,9 @@ export default function PopupUpdateTours({
     isActiveTripTour,
     userPrivateId = [],
     dateOptions = [],
+    branch: oldBranch,
   } = value;
+
 
   const [searchValue, setSearchValue] = useState("");
   const { data, isPending } = UseSearchUser({
@@ -81,12 +86,15 @@ export default function PopupUpdateTours({
   const [categoriesLocation, setCategoriesLocation] = useState([]);
   const { destination, hotel } = locations;
 
+  const [selectBranch, setSelectBranch] = useState(oldBranch);
+
   const [mapIsActive, setMapIsActive] = useState(null);
   const [saveLocation, setSaveLocation] = useState();
 
   const listHotel = filterBy(saveLocation, "hotel") || hotel;
   const listDestination = filterBy(saveLocation, "destination") || destination;
   const GetIsValidCategories = NormalizeCategories({ categories });
+  const formatBranch = NormalizeBranch({ branch });
 
   const checkIsLocUpdate = (stast) =>
     saveLocation?.filter((el) => !el.image && el.typeLocation === stast);
@@ -109,6 +117,12 @@ export default function PopupUpdateTours({
     const idImgUpdate = { imagesDestination: [], imagesHotel: [] };
     const checkDestUpdate = checkIsLocUpdate("destination")?.length;
     const checkHotelUpdate = checkIsLocUpdate("hotel")?.length;
+
+    if (!selectBranch?.value?._id)
+      return toast.error("Wajib Memilih Tour Ini Di Cabang Mana", {
+        description:
+          "Ini Berguna Agar Admin Bisa Menentukan Rute Penjemputan User",
+      });
 
     if (categoriesLocation?.length < checkDestUpdate + checkHotelUpdate)
       return toast.error(
@@ -186,7 +200,8 @@ export default function PopupUpdateTours({
       return renderToastErr("Hotel");
 
     formData.append("isPrivate", isPrivateTour);
-
+    formData.append("branch", selectBranch.value._id);
+    
     if (isPrivateTour)
       formData.append("userPrivateId", JSON.stringify(userPrivate));
 
@@ -198,7 +213,6 @@ export default function PopupUpdateTours({
 
       formData.append("dateOptions", JSON.stringify(formatDate));
     }
-    
 
     onSucsess(formData, _id);
   }
@@ -225,6 +239,7 @@ export default function PopupUpdateTours({
 
     if (val === "false") setValue("maxGroupSize", maxGroupSize);
   }
+
   return (
     <div className="fixed inset-0 z-10 w-full flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm transition-opacity duration-300">
       <form
@@ -269,6 +284,7 @@ export default function PopupUpdateTours({
                   }
                 />
               </div>
+
               <div className="flex items-center gap-2">
                 <BadgeSimpleUse
                   desc={"Private Tour"}
@@ -294,6 +310,15 @@ export default function PopupUpdateTours({
                   value={labelisActiveTripTour}
                   defaults={!!isActiveTripTour}
                   {...register("isActiveTripTour")}
+                />
+              </div>
+
+              <div>
+                <SelectOptionsCombo
+                  value={formatBranch}
+                  placeholder={"Pilih Cabang"}
+                  onChange={setSelectBranch}
+                  defaultValue={formatBranch?.find((s) => s._id === oldBranch)}
                 />
               </div>
             </div>

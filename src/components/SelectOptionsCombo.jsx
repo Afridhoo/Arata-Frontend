@@ -21,6 +21,7 @@ export function SelectOptionsCombo({
   idx,
   type,
   defaultValue,
+  placeholder,
 }) {
   return (
     <Combobox
@@ -29,9 +30,9 @@ export function SelectOptionsCombo({
       onValueChange={(e) => onChange({ value: e, index: idx, type })}
       defaultValue={defaultValue}
     >
-      <ComboboxInput placeholder="Cari Kategori" />
+      <ComboboxInput placeholder={placeholder || "Cari Kategori"} />
       <ComboboxContent>
-        <ComboboxEmpty>No countries found.</ComboboxEmpty>
+        <ComboboxEmpty>Data  Tidak Ditemukan</ComboboxEmpty>
         <ComboboxList defaultValue={defaultValue}>
           {(value) => (
             <ComboboxItem

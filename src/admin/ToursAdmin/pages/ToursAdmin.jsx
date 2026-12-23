@@ -38,7 +38,11 @@ export default function ToursAdmin() {
   const [isActivePost, setIsActivePost] = useState(null);
   const [valueEdit, setValueEdit] = useState(null);
 
-  const { tour: Tour = [], categories = [] } = DataTourAndCategories || {};
+  const {
+    tour: Tour = [],
+    categories = [],
+    branch = [],
+  } = DataTourAndCategories || {};
 
   if (isPending || LoadTour || pendingUpdate || pendingDelete)
     return <NewLoading />;
@@ -110,11 +114,13 @@ export default function ToursAdmin() {
           onCancel={onCancel}
           onSucsess={onSucsessPost}
           categories={categories}
+          branch={branch}
         />
       )}
 
       {valueEdit && (
         <PopupUpdateTours
+          branch={branch}
           value={valueEdit}
           onCancel={onCancel}
           onSucsess={onSucsessEdit}

@@ -6,8 +6,9 @@ export async function GetTours({ limit, filter }) {
   });
 
   const format = {
-    tour: response.data.data.value || [],
-    categories: response.data.data.getCategories || [],
+    tour: response.data?.data?.value || [],
+    categories: response?.data?.data?.getCategories || [],
+    branch : response?.data?.data?.branch || []
   };
 
   return format;

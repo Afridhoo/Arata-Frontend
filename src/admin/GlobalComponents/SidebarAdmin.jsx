@@ -7,6 +7,7 @@ import {
   LucideCalendarSync,
   LucideListIndentIncrease,
   LucideMapPinPen,
+  LucideStore,
   LucideTags,
   LucideUsers2,
 } from "lucide-react";
@@ -48,6 +49,16 @@ export default function SidebarAdmin() {
         url: "addNewCategories",
         icon: <LucideListIndentIncrease />,
         title: "Tambah Kategori Tour Baru",
+      },
+      {
+        url: "pickupPoint",
+        icon: <LucideUsers2 />,
+        title: "Atur Titik Penjemputan",
+      },
+      {
+        url: "branch",
+        icon: <LucideStore/>,
+        title: "Cabang",
       },
     ],
   };

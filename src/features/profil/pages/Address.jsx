@@ -99,7 +99,7 @@ export default function Address() {
     setIsOpenForm(false);
     resetForm();
   }
-
+const enumLocation = ["rumah", "kantor"];
   return (
     <div className="mx-auto max-w-5xl space-y-6 p-4 sm:p-6 lg:p-8">
       <div>
@@ -121,6 +121,7 @@ export default function Address() {
               setSearch={setSearch}
               typeLocation={typeLocation}
               setTypeLocation={setTypeLocation}
+              enumLocation={enumLocation}
               search={search}
               defaultValuesData={isOpenForm}
               setCordsMapClick={setCordsMapClick}

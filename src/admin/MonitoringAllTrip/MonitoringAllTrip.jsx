@@ -8,7 +8,6 @@ import NewLoading from "@/components/loading/NewLoading";
 export default function MonitoringAllTrip() {
   const { data: TourActiveTrip, isPending } = UseGetTrip();
   const { mutate: GetGuideUser, data: GuideUser } = UseGetSameGuide();
-
   const { mutate: GetRoadLine, data: LineRoad, reset } = UseGetLineRoad();
 
   const [toursActiveClick, setToursActiveClick] = useState(null);

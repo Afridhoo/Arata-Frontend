@@ -5,3 +5,11 @@ export default function NormalizeCategories({ categories }) {
     _id: el._id,
   }));
 }
+
+export function NormalizeBranch({ branch }) {
+  return branch?.map((s) => ({
+    label: s.name,
+    _id: s._id,
+    desc: `${s.descriptionLocation}, ${s.neighbourhood}, ${s.district}, ${s.county}, ${s.state} ${s.postCode}`,
+  }));
+}

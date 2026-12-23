@@ -46,6 +46,9 @@ import HistoriesJoin from "./join/Histories/HistoriesJoin";
 import AccpetUserJoined from "./features/accpetUserJoined/AccpetUserJoined";
 import TourPrivate from "./features/tours/pages/TourPrivate";
 import Address from "./features/profil/pages/Address";
+import PickupPoint from "./admin/PickupPoint/pages/PickupPoint";
+import Branch from "./admin/Branch/pages/Branch";
+
 
 const router = createBrowserRouter([
   {
@@ -96,6 +99,8 @@ const router = createBrowserRouter([
       { path: "addNewGuide", Component: AddNewGuide },
       { path: "monitoringAllTrip", Component: MonitoringAllTrip },
       { path: "addNewCategories", Component: AddNewCategories },
+      { path: "pickupPoint", Component: PickupPoint },
+      { path: "branch", Component: Branch },
     ],
   },
   {

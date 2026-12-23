@@ -7,6 +7,7 @@ import hotelIcon from "../../../../assets/svg/MapsSvg/hotels.svg";
 import hotelActiveIcon from "../../../../assets/svg/MapsSvg/hotelsActive.svg";
 import home from "../../../../assets/svg/MapsSvg/home.svg";
 import startLocation from "../../../../assets/svg/MapsSvg/startLocation.svg";
+import userLocation from "../../../../assets/svg/MapsSvg/userLocation.svg";
 import bus from "../../../../assets/svg/MapsSvg/bus.png";
 import yellowBus from "../../../../assets/svg/MapsSvg/yellowBus.png";
 import calculateBearing from "../../../../utils/calcBearingIconMap";
@@ -33,6 +34,12 @@ export const IconDestination = L.icon({
   iconUrl: destinationIcon,
   iconSize: [60, 60],
 });
+
+export const IconUserLocation = L.icon({
+  iconUrl: userLocation,
+  iconSize: [60, 60],
+});
+
 export const IconHome = L.icon({
   iconUrl: home,
   iconSize: [30, 30],
@@ -72,6 +79,14 @@ export function BusMarker({ position, desc, date, destLocation }) {
   );
 }
 
+export const numberIcon = (number) =>
+  L.divIcon({
+    className: "",
+    html: `<div class="flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-emerald-600 text-sm font-bold text-white shadow-md">${number}</div>`,
+    iconSize: [32, 32],
+    iconAnchor: [16, 16],
+  });
+
 export const IconHotel = L.icon({
   iconUrl: hotelIcon,
   iconSize: [60, 60],
@@ -82,7 +97,7 @@ export const IconHotelsActive = L.icon({
   iconSize: [60, 60],
 });
 
-export function MapView({ coordinates ,viewRender}) {
+export function MapView({ coordinates, viewRender }) {
   const map = useMap();
 
   if (!coordinates) return;
@@ -114,7 +129,7 @@ export function MarkerCords({
         eventHandlers={{
           click: (e) => {
             const { lat, lng } = e.latlng;
-            handleCLickMaps([lng, lat], el.id);
+            handleCLickMaps && handleCLickMaps([lng, lat], el.id);
           },
         }}
       >

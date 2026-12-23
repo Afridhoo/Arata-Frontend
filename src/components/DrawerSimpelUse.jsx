@@ -34,6 +34,7 @@ export function DrawerSimpelUse({
   isActiveCoordinates,
   isFinishTour = false,
   noPt,
+  variant,
 }) {
   const [open, setOpen] = React.useState(false);
   const mobileCheck = useIsMobile();
@@ -46,7 +47,7 @@ export function DrawerSimpelUse({
     >
       <DrawerTrigger
         render={
-          <Button size="lg" className="cursor-pointer">
+          <Button size="lg" variant={variant} className="cursor-pointer">
             {buttonText} {icon}
           </Button>
         }

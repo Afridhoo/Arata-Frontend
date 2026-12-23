@@ -10,6 +10,7 @@ import {
   LucideMap,
   MapPin,
   MapPinPenIcon,
+  Phone,
 } from "lucide-react";
 import RenderMap from "./Map/RenderMap";
 import { Input } from "@/components/ui/input";
@@ -26,7 +27,10 @@ export default function AddressForm({
   setTypeLocation,
   typeLocation,
   defaultValuesData,
-  
+  enumLocation,
+  isBranch,
+  headerTitle,
+  headerDesc,
 }) {
   const {
     register: registerInfo,
@@ -35,8 +39,6 @@ export default function AddressForm({
   } = useForm({
     defaultValues: defaultValuesData,
   });
-
-
 
   useEffect(() => {
     if (!formatLocatioClick) return;
@@ -51,11 +53,6 @@ export default function AddressForm({
     });
   }, [formatLocatioClick, setValues]);
 
-  const enumLocation = ["rumah", "kantor"];
-
-
-
-
   return (
     <div className=" bg-white shadow-sm rounded-2xl w-[800px]">
       <div className="flex items-center gap-3  px-5 py-3 border-b border-gray-300">
@@ -63,9 +60,11 @@ export default function AddressForm({
           <MapPinPenIcon className="text-base" size={20} />
         </span>
         <div>
-          <h2 className="text-sm font-bold text-neutral-900">Lokasi Anda</h2>
+          <h2 className="text-sm font-bold text-neutral-900">
+            {headerTitle || "Lokasi Anda"}
+          </h2>
           <p className="text-xs text-neutral-400">
-            Silahkan Masukan Lokasi Anda
+            {headerDesc || "Silahkan Masukan Lokasi Anda"}
           </p>
         </div>
       </div>
@@ -74,6 +73,28 @@ export default function AddressForm({
         className="space-y-5 p-6 sm:p-7  overflow-y-auto max-h-[600px]"
       >
         <div className="grid gap-5">
+          {isBranch && (
+            <div className="flex items-center gap-3 mt-5">
+              <InputUseForm
+                label={"Nama Cabang"}
+                Icon={LucideMap}
+                placeholder={"Nama Cabang Harus Unik Contoh : Jakarta-Arata-1"}
+                type={"text"}
+                {...registerInfo("name")}
+                noActivefooterLabel={true}
+              />
+
+              <InputUseForm
+                label={"Nomor Telphone Cabang"}
+                Icon={Phone}
+                placeholder={"Contoh : 0800-1123-2234"}
+                type={"text"}
+                {...registerInfo("telphone")}
+                noActivefooterLabel={true}
+              />
+            </div>
+          )}
+
           <div>
             <InputUseForm
               label={"Kode Pos"}
@@ -161,19 +182,21 @@ export default function AddressForm({
           </div>
         </div>
         <div className="flex justify-between border-t border-neutral-100 pt-20">
-          <div className="flex items-center gap-3 ">
-            <span className="text-sm font-semibold text-gray-500">
-              Tipe Lokasi
-            </span>
-            {enumLocation?.map((s) => (
-              <Button
-                onClick={() => setTypeLocation(s)}
-                variant={typeLocation === s ? "default" : "outline"}
-              >
-                {s}
-              </Button>
-            ))}
-          </div>
+          {enumLocation && (
+            <div className="flex items-center gap-3 ">
+              <span className="text-sm font-semibold text-gray-500">
+                Tipe Lokasi
+              </span>
+              {enumLocation?.map((s) => (
+                <Button
+                  onClick={() => setTypeLocation(s)}
+                  variant={typeLocation === s ? "default" : "outline"}
+                >
+                  {s}
+                </Button>
+              ))}
+            </div>
+          )}
           <div>
             <ButtonCta
               text={"Simpan Perubahan"}

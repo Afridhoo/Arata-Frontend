@@ -19,13 +19,15 @@ export function NormalizeReverse(data) {
     lat,
     lon,
     place_id,
+    village,
+    city,
   } = data;
 
   return {
     street,
-    neighbourhood,
+    neighbourhood: neighbourhood || village,
     district,
-    county,
+    county: county || city,
     state,
     postcode,
     formatted,
