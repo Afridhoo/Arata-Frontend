@@ -9,6 +9,7 @@ import {
   CalendarDays,
   LucideArrowDown,
   LucideArrowUp,
+  LucideSave,
   MapPin,
   Phone,
 } from "lucide-react";
@@ -30,7 +31,6 @@ export default function RenderDetailUser({
   const validDetailUser = getIdPickup
     ? detailUser?.filter((x) => !getIdPickup.includes(x._id))
     : detailUser;
-
 
   return (
     <div className="flex flex-col gap-2">
@@ -163,7 +163,9 @@ export default function RenderDetailUser({
       })}
       {validDetailUser && validDetailUser?.length > 0 && (
         <div>
-          <Button onClick={handleSaveCheckBox}>Simpan Checkbox</Button>
+          <Button onClick={handleSaveCheckBox}>
+            Simpan Pilihan <LucideSave />
+          </Button>
         </div>
       )}
     </div>

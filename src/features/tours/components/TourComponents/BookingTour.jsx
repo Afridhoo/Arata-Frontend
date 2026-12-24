@@ -14,7 +14,6 @@ import { BadgeSimpleUse } from "@/components/BadgeSimpleUse";
 import { Calendar } from "lucide-react";
 import { SelectOptionsSimpleStateChange } from "@/components/SelectOptionsSimpleStateChange";
 
-
 export default function BookingTour({ tour, btnDisplay }) {
   const { maxGroupSize, slot, dateOptions, isPrivate } = tour;
   const [dateIdSelected, setDateIdSelected] = useState();
@@ -38,7 +37,7 @@ export default function BookingTour({ tour, btnDisplay }) {
     value: s._id,
   }));
 
-  const formatDate = [{ label: "", value: null }, ...valueDate];
+  const formatDate = [{ label: "", value: null }, ...(valueDate || [])];
 
   function handleBooking() {
     const { isActiveTrip } = User || {};

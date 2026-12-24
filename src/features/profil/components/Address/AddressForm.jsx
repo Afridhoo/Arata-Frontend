@@ -40,6 +40,8 @@ export default function AddressForm({
     defaultValues: defaultValuesData,
   });
 
+  console.log(defaultValuesData);
+
   useEffect(() => {
     if (!formatLocatioClick) return;
 
@@ -50,6 +52,11 @@ export default function AddressForm({
       district: formatLocatioClick.district ?? "",
       neighbourhood: formatLocatioClick.neighbourhood ?? "",
       descriptionLocation: "",
+
+      ...(isBranch && {
+        name: defaultValuesData.name,
+        telphone: defaultValuesData.telphone,
+      }),
     });
   }, [formatLocatioClick, setValues]);
 
