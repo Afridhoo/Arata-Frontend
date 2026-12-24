@@ -161,7 +161,7 @@ export default function Branch() {
         handleDownloadExcel={handleDownloadExcel}
         children={
           <Button onClick={() => setIsActiveForm(true)} variant="default">
-            Tambah Tour <LucidePlus />
+            Tambah Cabang <LucidePlus />
           </Button>
         }
       />

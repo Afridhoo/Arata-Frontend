@@ -10,10 +10,10 @@ import { useNavigate } from "react-router-dom";
 import { DownloadExcel } from "@/utils/DownloadExcel";
 
 export default function HistoriesGuide() {
-  const { data: HistoriesMe } = UseGetHistoriesMe();
+  const { data: HistoriesMe, isPending } = UseGetHistoriesMe();
   const navigate = useNavigate();
 
-  if (!HistoriesMe) return <NewLoading />;
+  if (isPending) return <NewLoading />;
 
   if (HistoriesMe?.length === 0)
     return (
@@ -38,11 +38,11 @@ export default function HistoriesGuide() {
     const { getTour, lastAssignedDate, guideReview, histories, totalsHanlde } =
       el;
 
-    const { name, _id } = getTour;
-    const { rating, totalsRating } = guideReview;
+    const { name, _id } = getTour || {};
+    const { rating, totalsRating } = guideReview || {};
 
-    const { location } = histories;
-    const { description } = location;
+    const { location } = histories || {};
+    const { description } = location || {};
 
     return {
       id: _id,

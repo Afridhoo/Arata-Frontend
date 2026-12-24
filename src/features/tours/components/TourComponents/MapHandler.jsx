@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect } from "react";
 import { Marker, Popup, useMap, useMapEvents } from "react-leaflet";
 import L from "leaflet";
 import destinationIcon from "../../../../assets/svg/MapsSvg/destination.svg";
@@ -8,8 +8,9 @@ import hotelActiveIcon from "../../../../assets/svg/MapsSvg/hotelsActive.svg";
 import home from "../../../../assets/svg/MapsSvg/home.svg";
 import startLocation from "../../../../assets/svg/MapsSvg/startLocation.svg";
 import userLocation from "../../../../assets/svg/MapsSvg/userLocation.svg";
-import bus from "../../../../assets/svg/MapsSvg/bus.png";
+
 import yellowBus from "../../../../assets/svg/MapsSvg/yellowBus.png";
+import branchStore from "../../../../assets/svg/MapsSvg/branchStore.png";
 import calculateBearing from "../../../../utils/calcBearingIconMap";
 import { formatDateId } from "../../../../utils/convertDate";
 import { BadgeSimpleUse } from "@/components/BadgeSimpleUse";
@@ -32,6 +33,11 @@ export function FitBounds({ locations }) {
 
 export const IconDestination = L.icon({
   iconUrl: destinationIcon,
+  iconSize: [60, 60],
+});
+
+export const IconBranch = L.icon({
+  iconUrl: branchStore,
   iconSize: [60, 60],
 });
 
@@ -85,6 +91,20 @@ export const numberIcon = (number) =>
     html: `<div class="flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-emerald-600 text-sm font-bold text-white shadow-md">${number}</div>`,
     iconSize: [32, 32],
     iconAnchor: [16, 16],
+  });
+
+export const imageIcon = (imageUrl, index = 0) =>
+  L.divIcon({
+    className: "",
+    html: `
+      <div class="flex flex-col items-center drop-shadow-md">
+        <img src="${imageUrl}" alt="" class="h-10 w-10 rounded-full border-[3px] border-emerald-600 bg-white object-cover" />
+        <div class="-mt-[2px] h-0 w-0 border-l-[7px] border-r-[7px] border-t-[10px] border-l-transparent border-r-transparent border-t-emerald-600"></div>
+      </div>
+    `,
+    iconSize: [40, 48],
+    iconAnchor: [20 - index * 44, 48],
+    popupAnchor: [index * 44, -48],
   });
 
 export const IconHotel = L.icon({

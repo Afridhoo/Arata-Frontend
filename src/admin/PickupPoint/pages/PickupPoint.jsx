@@ -8,10 +8,12 @@ export default function PickupPoint() {
   const { data, isPending } = UseGetPickupPoint();
   const { data: DataFull } = UseGetUserBooking({ idTour: idSelected });
 
+
+ 
+
   function handleClickList(id) {
     setIdSelected(id);
   }
-
 
   return (
     <div>

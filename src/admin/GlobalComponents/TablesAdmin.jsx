@@ -44,8 +44,8 @@ export default function TablesAdmin({
           )}
 
           <div>{children && children}</div>
-        </div>
         {tabs && <TabsWithIcon tabs={tabs} onClickTabs={setIsActiveTabs} />}
+        </div>
 
         <div className=" gap-2 flex-wrap flex items-center">
           {headline === "Tours" && role === "Admin" && (

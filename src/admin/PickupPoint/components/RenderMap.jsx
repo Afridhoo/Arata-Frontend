@@ -1,7 +1,10 @@
 import {
+  ClickHandler,
+  IconBranch,
   IconDestination,
   IconHotel,
   IconUserLocation,
+  imageIcon,
   MapView,
   MarkerCords,
   numberIcon,
@@ -21,22 +24,33 @@ import { useRef, useState } from "react";
 import { formatMarkerCoords } from "@/components/Maps/FormatMarker";
 import { DrawerSimpelUse } from "@/components/DrawerSimpelUse";
 import { UseGetLineRoad } from "@/admin/MonitoringAllTrip/UseGetTrip";
+import RenderBranchTour from "./MapComponents/RenderBranchTour";
+import MarkerClusterGroup from "react-leaflet-cluster";
+import { toast } from "sonner";
+import RenderUserPickupPoint from "./MapComponents/RenderUserPickupPoint";
 
 export default function RenderMap({ data, handleClickList, dataFull }) {
-  const { mutate: GetRoadLine, data: LineRoad, reset } = UseGetLineRoad();
-
   const [position, setPosition] = useState(null);
+
+  const [userSelected, setUserSelected] = useState([]);
+  const [pickupPointUser, SetPickupPointUser] = useState([]);
+  const [mapClick, setMapClick] = useState({});
+
+  const [updatePointUserId, setUpdatePointUserId] = useState({});
 
   const refLocation = useRef({});
   const refListLocation = useRef({});
+
+  const { mutate: GetRoadLine, data: LineRoad, reset } = UseGetLineRoad();
 
   const getCoords = data?.map((s) => ({
     bookedCount: s.maxGroupSize - s.slot,
     coords: s.startLocation.coordinates,
   }));
 
-  const { booking, locations } = dataFull || {};
+  const { booking, locations, branch } = dataFull || {};
   const { destination, hotel } = locations || {};
+  const { coordinates: coordsBranch } = branch || {};
 
   const { coordinatesListLoc } = LineRoad || {};
 
@@ -52,9 +66,6 @@ export default function RenderMap({ data, handleClickList, dataFull }) {
     const { address } = getData;
     const { coordinates } = address;
     const { lat, lng } = coordinates;
-
-    const formatGetRoadLine = [[lng, lat], destination?.[0]?.coordinates];
-    GetRoadLine({ coordinates: formatGetRoadLine });
 
     const getCurrent = refLocation.current[id];
     if (getCurrent) getCurrent.openPopup();
@@ -72,6 +83,49 @@ export default function RenderMap({ data, handleClickList, dataFull }) {
 
     setPosition(coordsArr);
   }
+
+  function handleCheckedChange(idBooking) {
+    const getData = booking.find((s) => s._id === idBooking);
+
+    const { user, _id, quantity } = getData;
+
+    const check = userSelected.some((s) => s._id === _id);
+    if (check) setUserSelected((c) => c.filter((s) => s._id !== _id));
+    else setUserSelected((s) => [...s, { user, _id, quantity }]);
+  }
+
+  function handleMapsClick([lng, lat]) {
+    if (Object.keys(updatePointUserId).length > 0) {
+      const { lat: l, lng: n, index } = updatePointUserId;
+
+      SetPickupPointUser((x) =>
+        x.map((a, i) => (i === index ? { ...a, lat, lng } : a)),
+      );
+    } else if (userSelected.length === 0)
+      return toast.error("Pastikan Anda Memilih User Terlebih Dahulu");
+
+    if (userSelected.length > 0)
+      setMapClick({
+        userSelected,
+        lat,
+        lng,
+      });
+
+    setPosition([lng, lat]);
+  }
+
+  function handleSaveCheckBox() {
+    if (updatePointUserId) setUpdatePointUserId({});
+
+    if (Object.values(mapClick).length === 0)
+      return toast.error("Silahkan Pilih Titik Penjemputan Dulu");
+
+    setMapClick({});
+    setUserSelected([]);
+    SetPickupPointUser((s) => [...s, mapClick]);
+  }
+
+  console.log(pickupPointUser)
 
   return (
     <div
@@ -91,6 +145,47 @@ export default function RenderMap({ data, handleClickList, dataFull }) {
 
           {position && <MapView coordinates={position} />}
 
+          <ClickHandler setPosition={handleMapsClick} />
+
+          {pickupPointUser?.length > 0 &&
+            pickupPointUser?.map((x) => {
+              const { lat, lng, userSelected } = x;
+
+              return userSelected?.map((c, i) => (
+                <Marker
+                  icon={imageIcon(c.user.photo, i)}
+                  key={i}
+                  position={[lat, lng]}
+                >
+                  <Popup>
+                    <span>
+                      Penjemputan {c.user.name} Total Rombongan {c.quantity}{" "}
+                      Orang
+                    </span>
+                  </Popup>
+                </Marker>
+              ));
+            })}
+
+          {mapClick &&
+            userSelected.length > 0 &&
+            mapClick.userSelected?.map((x, i) => {
+              return (
+                <Marker
+                  key={i}
+                  icon={imageIcon(x.user.photo, i)}
+                  position={[mapClick.lat, mapClick.lng]}
+                >
+                  <Popup>
+                    <span>
+                      Penjemputan {x.user.name} Total Rombongan {x.quantity}{" "}
+                      Orang
+                    </span>
+                  </Popup>
+                </Marker>
+              );
+            })}
+
           {coordinatesListLoc && (
             <Polyline
               positions={coordinatesListLoc.line}
@@ -100,6 +195,19 @@ export default function RenderMap({ data, handleClickList, dataFull }) {
               opacity={0.8}
               dashArray="8, 8"
             />
+          )}
+
+          {coordsBranch && (
+            <Marker
+              icon={IconBranch}
+              position={[coordsBranch.lat, coordsBranch.lng]}
+            >
+              <Popup>
+                <span>
+                  {branch.name}-{branch.county}
+                </span>
+              </Popup>
+            </Marker>
           )}
 
           {getCoords?.length > 0 &&
@@ -117,7 +225,10 @@ export default function RenderMap({ data, handleClickList, dataFull }) {
             })}
 
           {destination && hotel && (
-            <>
+            <MarkerClusterGroup
+              spiderfyOnMaxZoom={true}
+              showCoverageOnHover={false}
+            >
               <MarkerCords
                 value={formatMarkerCoords(destination)}
                 ref={refListLocation}
@@ -130,7 +241,7 @@ export default function RenderMap({ data, handleClickList, dataFull }) {
                 icon={IconHotel}
                 handleCLickMaps={handleCLickMaps}
               />
-            </>
+            </MarkerClusterGroup>
           )}
 
           {getCordsAddressUser?.map((s, i) => {
@@ -179,14 +290,37 @@ export default function RenderMap({ data, handleClickList, dataFull }) {
         </div>
 
         <div className="absolute top-3 left-3 z-[999] flex w-72 max-h-[calc(100%-1.5rem)] flex-col gap-2 overflow-y-auto">
-          <RenderDetailUser
-            detailUser={getCordsAddressUser}
-            handleClickUser={handleClickUser}
-          />
+          {getCordsAddressUser && getCordsAddressUser.length > 0 && (
+            <RenderDetailUser
+              detailUser={getCordsAddressUser}
+              handleClickUser={handleClickUser}
+              userSelected={userSelected}
+              handleSaveCheckBox={handleSaveCheckBox}
+              handleCheckedChange={handleCheckedChange}
+              pickupPointUser={pickupPointUser}
+            />
+          )}
         </div>
 
+        {branch && (
+          <div className="absolute top-3 left-77 z-[999] flex w-72 max-h-[calc(100%-1.5rem)] flex-col gap-2 overflow-y-auto">
+            <RenderBranchTour
+              branch={branch}
+              handleCLickMaps={handleCLickMaps}
+            />
+          </div>
+        )}
+
         <div className="z-[9999]  max-w-full overflow-x-auto cursor-pointer absolute top-7  right-80  ">
-          <div className="flex gap-1">
+          <div className="grid grid-cols-2 ">
+            {pickupPointUser?.length > 0 && (
+              <RenderUserPickupPoint
+                userPickUpPoint={pickupPointUser}
+                handleClickMaps={handleCLickMaps}
+                handleEditUserPickupPoint={setUpdatePointUserId}
+              />
+            )}
+
             {destination && (
               <DrawerSimpelUse
                 setValue={handleListLocationClick}
