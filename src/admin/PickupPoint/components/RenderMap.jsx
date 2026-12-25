@@ -28,8 +28,15 @@ import RenderBranchTour from "./MapComponents/RenderBranchTour";
 import MarkerClusterGroup from "react-leaflet-cluster";
 import { toast } from "sonner";
 import RenderUserPickupPoint from "./MapComponents/RenderUserPickupPoint";
+import RenderUserSavePickup from "./MapComponents/RenderUserSavePickup";
 
-export default function RenderMap({ data, handleClickList, dataFull }) {
+export default function RenderMap({
+  data,
+  handleClickList,
+  dataFull,
+  handleSavePickupPointUser,
+  handleUpdatePickupPointUser
+}) {
   const [position, setPosition] = useState(null);
 
   const [userSelected, setUserSelected] = useState([]);
@@ -37,6 +44,9 @@ export default function RenderMap({ data, handleClickList, dataFull }) {
   const [mapClick, setMapClick] = useState({});
 
   const [updatePointUserId, setUpdatePointUserId] = useState({});
+  const [updateUserPickupId, setUpdateUserPickupId] = useState({});
+
+  const [userPickupUpdate, setUserPickupUpdate] = useState([]);
 
   const refLocation = useRef({});
   const refListLocation = useRef({});
@@ -49,16 +59,42 @@ export default function RenderMap({ data, handleClickList, dataFull }) {
   }));
 
   const { booking, locations, branch } = dataFull || {};
+
   const { destination, hotel } = locations || {};
   const { coordinates: coordsBranch } = branch || {};
 
   const { coordinatesListLoc } = LineRoad || {};
 
-  const getCordsAddressUser = booking?.map((s) => ({
-    user: s.user,
-    address: s.address,
-    _id: s._id,
-  }));
+  const getCordsAddressUser = booking
+    ?.filter((z) => z.status === "pending")
+    ?.map((s) => ({
+      user: s.user,
+      address: s.address,
+      _id: s._id,
+    }));
+
+  const getCoordsUserPickup =
+    userPickupUpdate?.length > 0
+      ? userPickupUpdate
+      : booking?.filter((x) => x?.pickupPointUser);
+
+  const checkUserPickup =
+    getCoordsUserPickup && getCoordsUserPickup?.length > 0;
+
+  const formatData =
+    checkUserPickup &&
+    Object.values(
+      getCoordsUserPickup?.reduce((acc, cur) => {
+        const { pickupPointUser } = cur;
+        const { lat, lng } = pickupPointUser.coordinates;
+        const id = [lat, lng].join("");
+
+        if (!acc[id]) acc[id] = { id, data: [] };
+        acc[id].data.push({ ...cur, lat, lng });
+
+        return acc;
+      }, {}),
+    ).map((s) => s.data);
 
   function handleClickUser(id) {
     const getData = getCordsAddressUser?.find((s) => s._id === id);
@@ -95,6 +131,29 @@ export default function RenderMap({ data, handleClickList, dataFull }) {
   }
 
   function handleMapsClick([lng, lat]) {
+    if (Object.keys(updateUserPickupId).length > 0) {
+      const { lat: oldLat, lng: oldLng } = updateUserPickupId;
+      const id = [oldLat, oldLng].join("");
+
+      const formatUpdate = getCoordsUserPickup?.map((x) => {
+        const { lat: oldLat, lng: oldLng } = x.pickupPointUser.coordinates;
+        const getId = [oldLat, oldLng].join("");
+
+        return {
+          ...x,
+          pickupPointUser:
+            getId === id
+              ? { ...x.pickupPointUser, coordinates: { lat, lng } }
+              : x.pickupPointUser,
+        };
+      });
+
+      setPosition([lng, lat]);
+      setUserPickupUpdate(formatUpdate);
+      setUpdateUserPickupId({ lat, lng });
+      return;
+    }
+
     if (Object.keys(updatePointUserId).length > 0) {
       const { lat: l, lng: n, index } = updatePointUserId;
 
@@ -104,13 +163,15 @@ export default function RenderMap({ data, handleClickList, dataFull }) {
     } else if (userSelected.length === 0)
       return toast.error("Pastikan Anda Memilih User Terlebih Dahulu");
 
-    if (userSelected.length > 0)
+    if (userSelected.length > 0) {
+      const idBooking = userSelected?.map((x) => x._id);
       setMapClick({
         userSelected,
         lat,
         lng,
+        idBooking,
       });
-
+    }
     setPosition([lng, lat]);
   }
 
@@ -125,7 +186,14 @@ export default function RenderMap({ data, handleClickList, dataFull }) {
     SetPickupPointUser((s) => [...s, mapClick]);
   }
 
-  console.log(pickupPointUser)
+  function handleSaveUpdate() {
+    if (userPickupUpdate.length === 0)
+      return toast.error("Gagal Mengupdate", {
+        description: "Pastikan Anda Mengupdate Titik Penjemputan User Dulu",
+      });
+
+   handleUpdatePickupPointUser(userPickupUpdate)
+  }
 
   return (
     <div
@@ -165,6 +233,51 @@ export default function RenderMap({ data, handleClickList, dataFull }) {
                   </Popup>
                 </Marker>
               ));
+            })}
+
+          {checkUserPickup &&
+            getCoordsUserPickup?.map((x, i) => {
+              const { address, user } = x;
+              const { coordinates, county, state, descriptionLocation } =
+                address;
+              const { lat, lng } = coordinates;
+              const { photo, name } = user;
+
+              return (
+                <Marker
+                  key={i}
+                  icon={imageIcon(photo, i, "home")}
+                  position={[lat, lng]}
+                >
+                  <Popup>
+                    <span>
+                      Alamat {name} {county} {state} {descriptionLocation}
+                    </span>
+                  </Popup>
+                </Marker>
+              );
+            })}
+
+          {checkUserPickup &&
+            formatData?.map((a) => {
+              return a?.map((x, i) => {
+                const { user, quantity, lat, lng } = x;
+                const { photo, name } = user;
+
+                return (
+                  <Marker
+                    key={i}
+                    icon={imageIcon(photo, i, "pickup")}
+                    position={[lat, lng]}
+                  >
+                    <Popup>
+                      <span>
+                        Penjemputan {name} Total Rombongan {quantity} Orang
+                      </span>
+                    </Popup>
+                  </Marker>
+                );
+              });
             })}
 
           {mapClick &&
@@ -254,7 +367,7 @@ export default function RenderMap({ data, handleClickList, dataFull }) {
               <Marker
                 key={s._id ?? i}
                 position={[coordinates.lat, coordinates.lng]}
-                icon={IconUserLocation}
+                icon={imageIcon(photo, 0)}
                 ref={(e) => {
                   refLocation.current[_id] = e;
                 }}
@@ -310,11 +423,20 @@ export default function RenderMap({ data, handleClickList, dataFull }) {
             />
           </div>
         )}
-
         <div className="z-[9999]  max-w-full overflow-x-auto cursor-pointer absolute top-7  right-80  ">
           <div className="grid grid-cols-2 ">
+            {checkUserPickup && (
+              <RenderUserSavePickup
+                setUpdateUserPickupId={setUpdateUserPickupId}
+                dataUserPickup={formatData}
+                handleCLickMaps={handleCLickMaps}
+                handleUpdateData={handleSaveUpdate}
+              />
+            )}
+
             {pickupPointUser?.length > 0 && (
               <RenderUserPickupPoint
+                handleSavePickupPointUser={handleSavePickupPointUser}
                 userPickUpPoint={pickupPointUser}
                 handleClickMaps={handleCLickMaps}
                 handleEditUserPickupPoint={setUpdatePointUserId}

@@ -93,19 +93,25 @@ export const numberIcon = (number) =>
     iconAnchor: [16, 16],
   });
 
-export const imageIcon = (imageUrl, index = 0) =>
-  L.divIcon({
+export const imageIcon = (imageUrl, index = 0, type = "pickup") => {
+  const isHome = type === "home";
+
+  return L.divIcon({
     className: "",
     html: `
       <div class="flex flex-col items-center drop-shadow-md">
-        <img src="${imageUrl}" alt="" class="h-10 w-10 rounded-full border-[3px] border-emerald-600 bg-white object-cover" />
-        <div class="-mt-[2px] h-0 w-0 border-l-[7px] border-r-[7px] border-t-[10px] border-l-transparent border-r-transparent border-t-emerald-600"></div>
+        <div class="relative">
+          <img src="${imageUrl}" alt="" class="h-10 w-10 rounded-full border-[3px] ${isHome ? "border-blue-600" : "border-emerald-600"} bg-white object-cover" />
+          <span class="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full ${isHome ? "bg-blue-600" : "bg-emerald-600"} text-[9px]">${isHome ? "🏠" : "🚐"}</span>
+        </div>
+        ${isHome ? "" : '<div class="-mt-[2px] h-0 w-0 border-l-[7px] border-r-[7px] border-t-[10px] border-l-transparent border-r-transparent border-t-emerald-600"></div>'}
       </div>
     `,
-    iconSize: [40, 48],
-    iconAnchor: [20 - index * 44, 48],
-    popupAnchor: [index * 44, -48],
+    iconSize: [40, isHome ? 40 : 48],
+    iconAnchor: [20 - index * 44, isHome ? 20 : 48],
+    popupAnchor: [index * 44, isHome ? -20 : -48],
   });
+};
 
 export const IconHotel = L.icon({
   iconUrl: hotelIcon,

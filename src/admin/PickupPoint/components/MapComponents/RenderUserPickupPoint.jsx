@@ -7,6 +7,7 @@ import {
   DrawerClose,
   DrawerContent,
   DrawerDescription,
+  DrawerFooter,
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
@@ -18,6 +19,7 @@ import {
   LucideArrowUp,
   LucideArrowUpRight,
   LucideEdit,
+  LucideSave,
   MapPinned,
   Phone,
   Users,
@@ -29,6 +31,7 @@ export default function RenderUserPickupPoint({
   userPickUpPoint,
   handleClickMaps,
   handleEditUserPickupPoint,
+  handleSavePickupPointUser,
 }) {
   const [{ lat, lng, idx }, setLatLng] = useState({});
   const { data: resultReverse } = UseGetLocationMeReverseGeocoding({
@@ -190,6 +193,16 @@ export default function RenderUserPickupPoint({
             </Card>
           ))}
         </div>
+        <DrawerFooter>
+          <Button onClick={() => handleSavePickupPointUser(userPickUpPoint)}>
+            Simpan Data <LucideSave />
+          </Button>
+
+          <span className="text-sm font-semibold text-gray-500">
+            Silahkan Hubungi User Untuk Jam Penjemputan Dan Detail Menunggu Staf
+            Cabang
+          </span>
+        </DrawerFooter>
       </DrawerContent>
     </Drawer>
   );

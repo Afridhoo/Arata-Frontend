@@ -40,7 +40,7 @@ export default function AddressForm({
     defaultValues: defaultValuesData,
   });
 
-  console.log(defaultValuesData);
+  
 
   useEffect(() => {
     if (!formatLocatioClick) return;
