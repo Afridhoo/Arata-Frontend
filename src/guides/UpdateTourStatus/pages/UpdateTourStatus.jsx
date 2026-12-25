@@ -46,6 +46,8 @@ export default function UpdateTourStatus() {
   const [isActivePopup, setIsActivePopup] = useState(null);
   const [isActiveTabs, setIsActiveTabs] = useState("destination");
 
+
+
   if (
     !TourGuide ||
     isPending ||
@@ -91,7 +93,11 @@ export default function UpdateTourStatus() {
   const { _id, name, locations } = tourHandle;
   const { hotel } = locations;
 
+ 
+
   const concatVal = [...(destinationHandle || []), ...(hotel || [])];
+
+
 
   const info = InfoValue(TourGuide);
 

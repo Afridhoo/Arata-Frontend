@@ -48,7 +48,7 @@ import TourPrivate from "./features/tours/pages/TourPrivate";
 import Address from "./features/profil/pages/Address";
 import PickupPoint from "./admin/PickupPoint/pages/PickupPoint";
 import Branch from "./admin/Branch/pages/Branch";
-
+import PickupPointMe from "./features/pickupPoint/page/PickupPoint";
 
 const router = createBrowserRouter([
   {
@@ -76,6 +76,7 @@ const router = createBrowserRouter([
       { path: "/Documentation/:id", Component: DetailHistories },
       { path: "/Documentation/Shared/:id", Component: HistoriesJoin },
       { path: "/acceptUserJoined", Component: AccpetUserJoined },
+      { path: "/pickupPointMe", Component: PickupPointMe },
     ],
   },
   {

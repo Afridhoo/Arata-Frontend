@@ -1,6 +1,7 @@
 import {
   LucideContact2,
   LucideHome,
+  LucideMap,
   LucideMapPin,
   LucideMapPinCheckInside,
   LucideNavigation,
@@ -51,6 +52,12 @@ export function NavbarItems(isUserNotLogin) {
       path: "/tripMe",
       render: isUserNotLogin,
       icon: <LucideMapPinCheckInside size={16} />,
+    },
+    {
+      name: "Titik Penjemputan",
+      path: "/pickupPointMe",
+      render: isUserNotLogin,
+      icon: <LucideMap size={16} />,
     },
     {
       name: "Services",

@@ -64,6 +64,8 @@ export default function TripMe() {
 
   const activeTrip = getTourTrip?.[0] || {};
 
+   
+
   if (activeTrip?.checkDoc <= 0) {
     const { startLocation } = activeTrip || {};
     const { date, time } = startLocation || {};

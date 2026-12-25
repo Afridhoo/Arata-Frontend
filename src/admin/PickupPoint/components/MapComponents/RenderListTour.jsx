@@ -5,7 +5,7 @@ import { Calendar, Users2 } from "lucide-react";
 
 export default function RenderListTour({ dataTour, handleClickList }) {
   return (
-    <div>
+    <div className="grid gap-3">
       {dataTour?.map((s, i) => {
         const { name, imageCover, isPrivate, startLocation, _id } = s;
         const { address, date } = startLocation;

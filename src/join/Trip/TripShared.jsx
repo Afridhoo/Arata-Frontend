@@ -41,8 +41,6 @@ export default function TripShared() {
 
   if (isPending) return <NewLoading />;
 
-
-
   if (!Trip)
     return (
       <EmptySimpleUse
@@ -145,7 +143,7 @@ export default function TripShared() {
 
   return (
     <>
-      <div className=" bg-white min-h-screen font-sans antialiased ">
+      <div className=" bg-white min-h-screen font-sans antialiased pb-20">
         <Header
           img={imageCover}
           nameTour={name}
@@ -285,6 +283,7 @@ export default function TripShared() {
           )}
         </main>
       </div>
+
       <Footer />
     </>
   );
