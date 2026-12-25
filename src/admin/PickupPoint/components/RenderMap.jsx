@@ -3,7 +3,7 @@ import {
   IconBranch,
   IconDestination,
   IconHotel,
-  IconUserLocation,
+
   imageIcon,
   MapView,
   MarkerCords,
@@ -29,13 +29,15 @@ import MarkerClusterGroup from "react-leaflet-cluster";
 import { toast } from "sonner";
 import RenderUserPickupPoint from "./MapComponents/RenderUserPickupPoint";
 import RenderUserSavePickup from "./MapComponents/RenderUserSavePickup";
+import RenderUserPickupIsUpdate from "./MapComponents/RenderUserPickupIsUpdate";
 
 export default function RenderMap({
   data,
   handleClickList,
   dataFull,
   handleSavePickupPointUser,
-  handleUpdatePickupPointUser
+  handleUpdatePickupPointUser,
+  handleDelete,
 }) {
   const [position, setPosition] = useState(null);
 
@@ -66,7 +68,7 @@ export default function RenderMap({
   const { coordinatesListLoc } = LineRoad || {};
 
   const getCordsAddressUser = booking
-    ?.filter((z) => z.status === "pending")
+    ?.filter((z) => z.status === "confirmed")
     ?.map((s) => ({
       user: s.user,
       address: s.address,
@@ -77,6 +79,8 @@ export default function RenderMap({
     userPickupUpdate?.length > 0
       ? userPickupUpdate
       : booking?.filter((x) => x?.pickupPointUser);
+
+    
 
   const checkUserPickup =
     getCoordsUserPickup && getCoordsUserPickup?.length > 0;
@@ -186,13 +190,23 @@ export default function RenderMap({
     SetPickupPointUser((s) => [...s, mapClick]);
   }
 
+  function handlePostData(data) {
+    handleSavePickupPointUser(data);
+    SetPickupPointUser([]);
+  }
+
   function handleSaveUpdate() {
     if (userPickupUpdate.length === 0)
       return toast.error("Gagal Mengupdate", {
         description: "Pastikan Anda Mengupdate Titik Penjemputan User Dulu",
       });
 
-   handleUpdatePickupPointUser(userPickupUpdate)
+    handleUpdatePickupPointUser(userPickupUpdate);
+    setUpdateUserPickupId({})
+  }
+
+  function handleDeleteData(idUserPickupPoint) {
+    handleDelete(idUserPickupPoint);
   }
 
   return (
@@ -367,7 +381,7 @@ export default function RenderMap({
               <Marker
                 key={s._id ?? i}
                 position={[coordinates.lat, coordinates.lng]}
-                icon={imageIcon(photo, 0)}
+                icon={imageIcon(photo, 0 , "home")}
                 ref={(e) => {
                   refLocation.current[_id] = e;
                 }}
@@ -416,7 +430,7 @@ export default function RenderMap({
         </div>
 
         {branch && (
-          <div className="absolute top-3 left-77 z-[999] flex w-72 max-h-[calc(100%-1.5rem)] flex-col gap-2 overflow-y-auto">
+          <div className="absolute top-3 left-77 z-[999] flex w-72 flex-col gap-2 overflow-y-auto">
             <RenderBranchTour
               branch={branch}
               handleCLickMaps={handleCLickMaps}
@@ -425,18 +439,26 @@ export default function RenderMap({
         )}
         <div className="z-[9999]  max-w-full overflow-x-auto cursor-pointer absolute top-7  right-80  ">
           <div className="grid grid-cols-2 ">
+            {Object.keys(updateUserPickupId).length > 0 && (
+              <RenderUserPickupIsUpdate
+                coords={updateUserPickupId}
+                data={getCoordsUserPickup}
+              />
+            )}
+
             {checkUserPickup && (
               <RenderUserSavePickup
                 setUpdateUserPickupId={setUpdateUserPickupId}
                 dataUserPickup={formatData}
                 handleCLickMaps={handleCLickMaps}
                 handleUpdateData={handleSaveUpdate}
+                handleDeleteData={handleDeleteData}
               />
             )}
 
             {pickupPointUser?.length > 0 && (
               <RenderUserPickupPoint
-                handleSavePickupPointUser={handleSavePickupPointUser}
+                handleSavePickupPointUser={handlePostData}
                 userPickUpPoint={pickupPointUser}
                 handleClickMaps={handleCLickMaps}
                 handleEditUserPickupPoint={setUpdatePointUserId}

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import RenderMap from "../components/RenderMap";
 import {
+  UseDeleteUserPickupPoint,
   UseGetPickupPoint,
   UseGetUserBooking,
   UsePostUserPickupPoint,
@@ -9,16 +10,19 @@ import { toast } from "sonner";
 
 export default function PickupPoint() {
   const [idSelected, setIdSelected] = useState("");
-
-  const { data, isPending } = UseGetPickupPoint();
-  const { mutate: PostPickupPoint } = UsePostUserPickupPoint();
-
   const { data: DataFull } = UseGetUserBooking({ idTour: idSelected });
   const idTour = DataFull?._id;
+
+  const { data, isPending } = UseGetPickupPoint();
+  const { mutate: PostPickupPoint } = UsePostUserPickupPoint({idTour});
+  const { mutate: DeletePickupPoint } = UseDeleteUserPickupPoint({idTour});
 
   function handleClickList(id) {
     setIdSelected(id);
   }
+
+  console.log(data)
+
 
   function handleSavePickupPointUser(data) {
     const getFlat = data?.flatMap((s) => s.userSelected);
@@ -49,11 +53,16 @@ export default function PickupPoint() {
     });
   }
 
+  function handleDeleteData(idPickupPoint) {
+    DeletePickupPoint({ id: idPickupPoint });
+  }
+
   return (
     <div>
       <div>
         <RenderMap
           data={data}
+          handleDelete={handleDeleteData}
           handleClickList={handleClickList}
           dataFull={DataFull}
           handleSavePickupPointUser={handleSavePickupPointUser}

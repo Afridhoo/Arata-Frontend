@@ -30,7 +30,7 @@ export default function RenderBranchTour({ branch, handleCLickMaps }) {
     <Card className="gap-0 border-0 bg-white/95 shadow-md backdrop-blur-sm">
       <CardHeader
         onClick={() => handleCLickMaps([lng, lat])}
-        className="gap-3 p-4 cursor-pointer"
+        className="gap-3  cursor-pointer"
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">

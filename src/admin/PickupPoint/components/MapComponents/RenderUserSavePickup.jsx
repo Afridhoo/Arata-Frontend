@@ -23,6 +23,8 @@ import {
   LucideMapPinCheckInside,
   LucidePen,
   LucideSave,
+  LucideTrash2,
+  LucideX,
   MapPin,
   MapPinned,
   Phone,
@@ -36,6 +38,7 @@ export default function RenderUserSavePickup({
   handleCLickMaps,
   setUpdateUserPickupId,
   handleUpdateData,
+  handleDeleteData,
 }) {
   const [{ lat, lng, idx }, setLatLng] = useState({});
   const { data: resultReverse } = UseGetLocationMeReverseGeocoding({
@@ -51,6 +54,8 @@ export default function RenderUserSavePickup({
     if (idx === index) setLatLng({});
     else setLatLng({ lat, lng, idx: index });
   }
+
+ 
 
   return (
     <Drawer swipeDirection="right">
@@ -134,7 +139,7 @@ export default function RenderUserSavePickup({
                     icon={<LucideMapPinCheckInside />}
                   />
                   <BadgeSimpleUse
-                    variant={"outline"}
+                    variant={idx === index ? "default" : "outline"}
                     handleDelete={() =>
                       handleReverse({
                         lat: group?.[0]?.pickupPointUser?.coordinates?.lat,
@@ -142,8 +147,12 @@ export default function RenderUserSavePickup({
                         index,
                       })
                     }
-                    desc={"Lihat Detail Lokasi"}
-                    icon={<LucideArrowUpRight />}
+                    desc={
+                      idx === index
+                        ? "Tutup Detail Lokasi"
+                        : "Lihat Detail Lokasi"
+                    }
+                    icon={idx === index ? <LucideX /> : <LucideArrowUpRight />}
                   />
                 </div>
               </CardHeader>
@@ -191,28 +200,36 @@ export default function RenderUserSavePickup({
                       </div>
                     </div>
 
-                    <BadgeSimpleUse
-                      handleDelete={() =>
-                        isActiveDetail === item._id
-                          ? setIsActiveDetail("")
-                          : setIsActiveDetail(item._id)
-                      }
-                      variant={
-                        isActiveDetail === item._id ? "default" : "outline"
-                      }
-                      desc={`${
-                        isActiveDetail === item._id
-                          ? "Tutup Detail"
-                          : "Lihat Detail"
-                      }`}
-                      icon={
-                        isActiveDetail === item._id ? (
-                          <LucideArrowUp />
-                        ) : (
-                          <LucideArrowDown />
-                        )
-                      }
-                    />
+                    <div className="flex items-center gap-3">
+                      <BadgeSimpleUse
+                        handleDelete={() =>
+                          isActiveDetail === item._id
+                            ? setIsActiveDetail("")
+                            : setIsActiveDetail(item._id)
+                        }
+                        variant={
+                          isActiveDetail === item._id ? "default" : "outline"
+                        }
+                        desc={`${
+                          isActiveDetail === item._id
+                            ? "Tutup Detail"
+                            : "Lihat Detail"
+                        }`}
+                        icon={
+                          isActiveDetail === item._id ? (
+                            <LucideArrowUp />
+                          ) : (
+                            <LucideArrowDown />
+                          )
+                        }
+                      />
+                      <BadgeSimpleUse
+                        handleDelete={() => handleDeleteData(item.pickupPointUser._id)}
+                        variant={"destructive"}
+                        icon={<LucideTrash2 />}
+                        desc={`Hapus Penjemputan `}
+                      />
+                    </div>
 
                     {item?.address && isActiveDetail === item._id && (
                       <div className="rounded-lg bg-white p-2.5 border border-gray-100">

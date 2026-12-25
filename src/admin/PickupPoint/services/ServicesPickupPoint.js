@@ -13,3 +13,7 @@ export async function PostUserPickupPoint({ data }) {
   const response = await callAxiosApi.post(`pickupPointUser`, { data });
   return response.data;
 }
+export async function UpdateUserPickupPoint({ id }) {
+  const response = await callAxiosApi.delete(`pickupPointUser/${id}`);
+  return response.data;
+}

@@ -1,14 +1,16 @@
 import AvatarSimpleUse from "@/components/AvatarSimpleUse";
 import { BadgeSimpleUse } from "@/components/BadgeSimpleUse";
-import { Users2 } from "lucide-react";
+import { formatDateId } from "@/utils/convertDate";
+import { Calendar, Users2 } from "lucide-react";
 
-export default function RenderListTour({dataTour , handleClickList}) {
+export default function RenderListTour({ dataTour, handleClickList }) {
   return (
     <div>
-        
       {dataTour?.map((s, i) => {
         const { name, imageCover, isPrivate, startLocation, _id } = s;
-        const { address } = startLocation;
+        const { address, date } = startLocation;
+
+        const { from, to } = date || {};
 
         return (
           <div
@@ -39,6 +41,16 @@ export default function RenderListTour({dataTour , handleClickList}) {
                   {address}
                 </span>
               </div>
+
+              {date && (
+                <div>
+                  <BadgeSimpleUse
+                    variant={"outline"}
+                    icon={<Calendar />}
+                    desc={`${formatDateId(from, true)} - ${formatDateId(to, true)}`}
+                  />
+                </div>
+              )}
             </div>
           </div>
         );
